@@ -1,3 +1,5 @@
+import { PRICES } from './prices'
+
 /* Questions people ask before they pick up the phone, shared by the home page
    (where they are shown) and the structured data (where they are repeated for
    search engines). Anything in structured data must be visible on the page,
@@ -85,8 +87,8 @@ export const MENU_FAQ: Faq[] = [
   {
     qGe: 'ვინ აწყობს მენიუს და რა ღირს?',
     qEn: 'Who builds the menu, and what does it cost?',
-    aGe: 'მენიუს სისტემას თავიდან ბოლომდე ჩვენ ვაწყობთ: შენი კერძებით, ფასებით და ბრენდის ფერებით. ფასი ობიექტის მიხედვით განისაზღვრება, ამიტომ დატოვე ნომერი და დაგირეკავთ სამუშაო საათებში.',
-    aEn: 'We build the whole menu system for you: your dishes, your prices and your brand colours. The price depends on the venue, so leave your number and we will call you during working hours.',
+    aGe: `მენიუს სისტემას თავიდან ბოლომდე ჩვენ ვაწყობთ: შენი კერძებით, ფასებით და ბრენდის ფერებით. მენიუს საიტი 18+ ენაზე, ფოტოებით ${PRICES.menuSite}₾ ღირს ერთჯერადად და ${PRICES.menuSiteMonthly}₾ თვეში. დამატებებზე, მაგალითად მიმტანის გამოძახებაზე, ფასი ცალკეა: დატოვე ნომერი და დაგირეკავთ სამუშაო საათებში.`,
+    aEn: `We build the whole menu system for you: your dishes, your prices and your brand colours. The menu website, in 18+ languages with photos, costs ${PRICES.menuSite} GEL once and ${PRICES.menuSiteMonthly} GEL a month. Extras such as the waiter call are priced separately: leave your number and we will call you during working hours.`,
   },
   {
     qGe: 'რომელ ობიექტებს ერგება ციფრული მენიუ?',

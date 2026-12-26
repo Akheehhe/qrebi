@@ -709,6 +709,7 @@ html.js [data-stagger].seen>*{animation:rise .65s var(--ease-quint) both;
 .mock-banks i{font-style:normal;font-size:22px;font-weight:900;color:var(--purple)}
 .mock-links b{flex:1;font-size:15px;font-weight:800}
 .mock-links span{font-size:13px;font-weight:600;color:var(--muted)}
+.mock-links b span{font:inherit;color:inherit}
 .mock figcaption{font-size:13px;font-weight:600;color:var(--muted);text-align:center}
 .pick-wide{grid-column:1 / -1}
 
@@ -933,3 +934,23 @@ html.js [data-stagger].seen>*{animation:rise .65s var(--ease-quint) both;
 .pay-build small.ok{color:#1B7A3A}.pay-build small.no{color:#B3261E}
 .pay-out{display:grid;gap:10px;margin-top:6px}
 .pay-open{font-weight:800;text-decoration:underline;font-size:14px}
+
+/* ── answer pages: /payment-card, /google-review-card, /social-card, /prices ── */
+.btn-line{background:transparent;color:var(--purple);box-shadow:inset 0 0 0 2px var(--purple)}
+.btn-line:hover{background:var(--purple);color:#fff}
+.btn-line:focus-visible{outline-color:var(--ink)}
+.qm-hero .mock{position:static;align-self:center}
+.price-shot{justify-self:center;width:min(100%,420px)}
+.price-list{padding-block:0 var(--sec)}
+.price-table{width:100%;margin-top:clamp(26px,3.4vw,40px);border-collapse:collapse;text-align:left}
+.price-table th{padding:0 0 12px;font-size:13.5px;font-weight:800;color:var(--muted);
+  border-bottom:2px solid var(--ink)}
+.price-table td{padding:16px 0;font-size:clamp(15.5px,1.4vw,18px);line-height:1.4;font-weight:600;
+  border-bottom:1px solid var(--line);vertical-align:baseline}
+.price-table th:last-child,.price-table td:last-child{padding-left:18px;text-align:right}
+.price-table td:last-child{font-weight:900;color:var(--purple);font-variant-numeric:tabular-nums}
+.price-table a{text-decoration:underline;text-decoration-color:var(--line);
+  text-underline-offset:4px;text-decoration-thickness:2px;transition:text-decoration-color .18s}
+.price-table a:hover{text-decoration-color:var(--gold)}
+.price-date{margin-top:20px;font-size:14px;font-weight:600;color:var(--muted)}
+.which-sec{padding-block:var(--sec);border-top:1px solid var(--line)}

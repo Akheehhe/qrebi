@@ -9,8 +9,10 @@ export default function Footer() {
         </span>
         <nav className="foot-contacts" aria-label="QRebi">
           <a href="/qr-menu"><T ge="ციფრული მენიუ" en="Digital menu" /></a>
-          <a href="/#pay"><T ge="გადარიცხვის ბარათი" en="Transfer card" /></a>
-          <a href="/#review"><T ge="შეფასების ბარათი" en="Review card" /></a>
+          <a href="/payment-card"><T ge="გადახდის ბარათი" en="Payment card" /></a>
+          <a href="/google-review-card"><T ge="შეფასების ბარათი" en="Review card" /></a>
+          <a href="/social-card"><T ge="სოცქსელის ბარათი" en="Social card" /></a>
+          <a href="/prices"><T ge="ფასები" en="Prices" /></a>
         </nav>
         <div className="foot-contacts">
           <a href={`tel:${PHONE}`}>+995 592 10 54 19</a>

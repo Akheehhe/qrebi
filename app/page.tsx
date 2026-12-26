@@ -401,6 +401,9 @@ export default function Page() {
                 <T ge="მინდა გადარიცხვის ბარათი" en="I want a transfer card" />
                 <Arrow />
               </a>
+              <a className="btn btn-line" href="/payment-card">
+                <T ge="ფასი და საკომისიო" en="Price and fees" />
+              </a>
             </div>
           </div>
 
@@ -463,6 +466,9 @@ export default function Page() {
                 <T ge="მინდა შეფასების ბარათი" en="I want a review card" />
                 <Arrow />
               </a>
+              <a className="btn btn-line" href="/google-review-card">
+                <T ge="ფასი და კითხვები" en="Price and questions" />
+              </a>
             </div>
           </div>
 
@@ -517,6 +523,9 @@ export default function Page() {
               <a className="btn btn-gold" href="#order">
                 <T ge="მინდა სოცქსელების ბარათი" en="I want a social card" />
                 <Arrow />
+              </a>
+              <a className="btn btn-line" href="/social-card">
+                <T ge="ფასი და კითხვები" en="Price and questions" />
               </a>
             </div>
           </div>

@@ -1,0 +1,199 @@
+import type { Faq } from './faq'
+import { PRICES as P } from './prices'
+
+/* Direct answers to the exact questions people type into Google or ask an AI
+   assistant. One question, one complete answer that still makes sense when it
+   is quoted on its own. The pages show them, the structured data repeats them
+   and /llms.txt lists them as plain text: everyone gets the same words.
+
+   Only confirmed facts go here. No delivery time and no result promises. */
+
+export const PAYMENT_FAQ: Faq[] = [
+  {
+    qGe: 'რა ღირს გადახდის NFC ბარათი?',
+    qEn: 'How much does an NFC payment card cost in Georgia?',
+    aGe: `QRebi-ს გადახდის ბარათი ${P.payment}₾ ღირს. ერთხელ იხდი, თვიური გადასახადი და ვადა არ აქვს. მიტანა ცალკე ემატება.`,
+    aEn: `The QRebi payment card costs ${P.payment} GEL. You pay once: there is no monthly fee and no expiry. Delivery is added separately.`,
+  },
+  {
+    qGe: 'როგორ იხდის კლიენტი ბარათით?',
+    qEn: 'How does a customer pay with the card?',
+    aGe: 'კლიენტი ტელეფონს ბარათს ადებს ან QR კოდს ასკანირებს და შენი ბანკის გადახდის გვერდი იხსნება. თანხა პირდაპირ შენს ანგარიშზე ირიცხება. აპლიკაციის ჩამოტვირთვა არ სჭირდება.',
+    aEn: 'The customer holds their phone to the card or scans the QR code and your bank\'s payment page opens. The money goes straight to your account. There is no app to download.',
+  },
+  {
+    qGe: 'რა საკომისიო აქვს TBC-ის გადახდის ბარათს?',
+    qEn: 'What is the fee on the TBC payment card?',
+    aGe: 'TBC-ის ბარათზე საკომისიო 0₾-ია. სხვა ბანკის, უცხოური ან Amex ბარათით გადახდის პირობები ბანკთან გადაამოწმე.',
+    aEn: 'The fee on the TBC card is 0 GEL. For payments made with another bank\'s card, a foreign card or Amex, check the terms with the bank.',
+  },
+  {
+    qGe: 'რა საკომისიო აქვს საქართველოს ბანკის გადახდის ბარათს?',
+    qEn: 'What is the fee on the Bank of Georgia payment card?',
+    aGe: 'საქართველოს ბანკის ბარათზე საკომისიო 1₾-ია თითო გადახდაზე.',
+    aEn: 'The fee on the Bank of Georgia card is 1 GEL per payment.',
+  },
+  {
+    qGe: 'შპს-ის ანგარიშზე მუშაობს გადახდის ბარათი?',
+    qEn: 'Does the payment card work with a company (LLC) account?',
+    aGe: 'TBC-ზე დიახ: ბარათი მუშაობს პირად ანგარიშზეც და შპს-ის ანგარიშზეც. საქართველოს ბანკზე მხოლოდ პირად ანგარიშზე მუშაობს.',
+    aEn: 'With TBC, yes: the card works with both personal and company accounts. With Bank of Georgia it works with personal accounts only.',
+  },
+  {
+    qGe: 'Apple Pay-ით გადახდა შეიძლება?',
+    qEn: 'Can customers pay with Apple Pay?',
+    aGe: 'დიახ, TBC-ის ბარათზე კლიენტს Apple Pay-ით გადახდაც შეუძლია და სხვადასხვა ბანკიდან გადახდაც.',
+    aEn: 'Yes. With the TBC card, customers can pay with Apple Pay and from different banks.',
+  },
+  {
+    qGe: 'რით განსხვავდება გადახდის ბარათი ტერმინალისგან?',
+    qEn: 'How is the payment card different from a card terminal?',
+    aGe: 'ტერმინალი ყოველი გადახდიდან პროცენტს იღებს. QRebi-ს ბარათზე პროცენტი არ არის: TBC-ზე საკომისიო 0₾-ია, საქართველოს ბანკზე ფიქსირებული 1₾. ბარათს დატენვა და სადენი არ სჭირდება.',
+    aEn: 'A terminal takes a percentage of every payment. The QRebi card has no percentage: 0 GEL with TBC and a fixed 1 GEL with Bank of Georgia. The card needs no charging and no wires.',
+  },
+  {
+    qGe: 'რა გჭირდებათ, რომ გადახდის ბარათი დამიმზადოთ?',
+    qEn: 'What do you need to make my payment card?',
+    aGe: 'შენი ბანკის გადახდის ბმული, ლოგო, მისამართი და ტელეფონის ნომერი. დანარჩენს ჩვენ ვაწყობთ.',
+    aEn: 'Your bank payment link, your logo, an address and a phone number. We set up the rest.',
+  },
+]
+
+export const REVIEW_FAQ: Faq[] = [
+  {
+    qGe: 'რა ღირს Google შეფასების ბარათი?',
+    qEn: 'How much does a Google review card cost?',
+    aGe: `სტანდარტული დიზაინით, სადგამის გარეშე ${P.reviewPlain}₾. სადგამით ${P.reviewStand}₾, შენი ლოგოთი და დიზაინითაც ${P.customDesign}₾. ერთხელ იხდი, თვიური გადასახადი არ აქვს.`,
+    aEn: `${P.reviewPlain} GEL with the standard design and no stand. ${P.reviewStand} GEL with a stand, and ${P.customDesign} GEL with your own logo and design. You pay once, with no monthly fee.`,
+  },
+  {
+    qGe: 'როგორ მუშაობს Google შეფასების NFC ბარათი?',
+    qEn: 'How does an NFC Google review card work?',
+    aGe: 'კლიენტი ტელეფონს ბარათს ადებს ან QR კოდს ასკანირებს და პირდაპირ შენი ბიზნესის შეფასების გვერდი იხსნება Google-ზე. სახელის ძებნა და აპლიკაციის ჩამოტვირთვა არ სჭირდება.',
+    aEn: 'The customer holds their phone to the card or scans the QR code and your business\'s Google review page opens straight away. No searching for the name and no app to download.',
+  },
+  {
+    qGe: 'როგორ მივიღო მეტი შეფასება Google-ზე?',
+    qEn: 'How do I get more Google reviews for my business?',
+    aGe: 'შეფასება მაშინ სთხოვე, როცა კლიენტი კმაყოფილია და ჯერ კიდევ შენთანაა. ბარათი დახლზე ან მაგიდაზე დევს და შეფასების გვერდს ერთი შეხებით ხსნის, ამიტომ კლიენტს მოგვიანებით ძებნა აღარ უწევს.',
+    aEn: 'Ask while the customer is happy and still with you. The card sits on the counter or table and opens the review page in one tap, so nobody has to look for it later.',
+  },
+  {
+    qGe: 'რა გჭირდებათ ბარათის გასააქტიურებლად?',
+    qEn: 'What do you need to activate the card?',
+    aGe: 'მხოლოდ შენი ბიზნესის Google Maps-ის ბმული. ბარათი უკვე გამართული მოგივა და მაშინვე გამოიყენებ.',
+    aEn: 'Only your business\'s Google Maps link. The card arrives already set up and ready to use.',
+  },
+  {
+    qGe: 'სად უნდა დავდო ბარათი?',
+    qEn: 'Where should I put the card?',
+    aGe: 'სადგამიანი ბარათი დახლზე, სალაროსთან ან მაგიდაზე დგას. უსადგამო ორმხრივი წებოვანი ლენტით ნებისმიერ ზედაპირზე მაგრდება.',
+    aEn: 'The card with a stand goes on the counter, at the till or on a table. The one without a stand fixes to any surface with double-sided tape.',
+  },
+  {
+    qGe: 'Tripadvisor-ზე, Booking-სა და Airbnb-ზეც მუშაობს?',
+    qEn: 'Does it work for Tripadvisor, Booking and Airbnb too?',
+    aGe: 'დიახ. ბარათი იმ შეფასების გვერდს ხსნის, რომელსაც აირჩევ: Google, Tripadvisor, Booking ან Airbnb. მოგვიანებით შეგიძლია შეცვალო და ბარათი იგივე დარჩება.',
+    aEn: 'Yes. The card opens whichever review page you choose: Google, Tripadvisor, Booking or Airbnb. You can switch later and keep the same card.',
+  },
+  {
+    qGe: 'რისგან მზადდება ბარათი?',
+    qEn: 'What is the card made of?',
+    aGe: 'ორგმინისგან, შიგნით NFC ჩიპით. ვამზადებთ საქართველოში, შენი ლოგოთი და ფერებით.',
+    aEn: 'Plexiglass with an NFC chip inside. It is made in Georgia, with your logo and colours.',
+  },
+]
+
+export const SOCIAL_FAQ: Faq[] = [
+  {
+    qGe: 'რა ღირს Instagram-ის NFC ბარათი?',
+    qEn: 'How much does an Instagram NFC card cost?',
+    aGe: `${P.social}₾. იგივე ფასია Facebook-ის და TikTok-ის ბარათზეც. ერთხელ იხდი, თვიური გადასახადი არ აქვს.`,
+    aEn: `${P.social} GEL. Facebook and TikTok cards cost the same. You pay once, with no monthly fee.`,
+  },
+  {
+    qGe: 'როგორ მუშაობს სოცქსელის ბარათი?',
+    qEn: 'How does the social card work?',
+    aGe: 'კლიენტი ტელეფონს ბარათს ადებს ან QR კოდს ასკანირებს და შენი პროფილი იხსნება. სახელის ძებნა აღარ უწევს, პირდაპირ გამოგიწერს.',
+    aEn: 'The customer holds their phone to the card or scans the QR code and your profile opens. They don\'t have to search for your name, they just follow you.',
+  },
+  {
+    qGe: 'ერთ ბარათზე რამდენიმე სოცქსელი დაიდება?',
+    qEn: 'Can one card hold several social networks?',
+    aGe: 'დიახ. ბარათმა შეიძლება გახსნას ერთი გვერდი, სადაც Instagram, Facebook და TikTok ერთად ჩანს, ან პირდაპირ ერთი პროფილი.',
+    aEn: 'Yes. The card can open one page with your Instagram, Facebook and TikTok together, or go straight to a single profile.',
+  },
+  {
+    qGe: 'მენიუს, Wi-Fi-ს და Google შეფასებას ერთ ბარათზე დამიდებთ?',
+    qEn: 'Can one card hold my menu, Wi-Fi and Google review as well?',
+    aGe: `დიახ. ერთი ბარათი ხსნის გვერდს, სადაც მენიუ, Wi-Fi, სოცქსელი და Google შეფასება ერთადაა. ცალი ${P.allInOne}₾ ღირს.`,
+    aEn: `Yes. One card opens a page with your menu, Wi-Fi, social page and Google review together. It costs ${P.allInOne} GEL each.`,
+  },
+  {
+    qGe: 'ანგარიში რომ შევცვალო, ახალი ბარათი დამჭირდება?',
+    qEn: 'If I change my account, do I need a new card?',
+    aGe: 'არა. ახალ ბმულს ჩვენ ვწერთ, ბარათი კი იგივე რჩება.',
+    aEn: 'No. We put in the new link and the card stays the same.',
+  },
+]
+
+/** "Which card is right for me?", one real situation at a time. */
+export const WHICH_CARD: Faq[] = [
+  {
+    qGe: 'სილამაზის სალონი ან ბარბერშოპი მაქვს. რომელი ბარათი ავიღო?',
+    qEn: 'I run a beauty salon or barbershop. Which card should I get?',
+    aGe: `Google შეფასების ბარათი სადგამით და Instagram-ის ბარათი. ცალი ${P.reviewStand}₾, ორივე ერთად ${P.reviewStand + P.social}₾. კლიენტს წასვლამდე შეუძლია შეფასება დაგიწეროს და გამოგიწეროს.`,
+    aEn: `A Google review card with a stand and an Instagram card. ${P.reviewStand} GEL each, ${P.reviewStand + P.social} GEL for both. The client can leave a review and follow you before they go.`,
+  },
+  {
+    qGe: 'რესტორანი მაქვს 12 მაგიდით. რა დამიჯდება მენიუს ბარათები?',
+    qEn: 'My restaurant has 12 tables. What will menu cards cost me?',
+    aGe: `თითო მაგიდაზე ერთი ბარათი ${P.menuCard}₾-ია, 12 მაგიდაზე ჯამში ${12 * P.menuCard}₾. თუ ციფრული მენიუ ჯერ არ გაქვს, საიტი ცალკე ღირს: ${P.menuSite}₾ ერთჯერადად და ${P.menuSiteMonthly}₾ თვეში.`,
+    aEn: `One card per table is ${P.menuCard} GEL, so 12 tables come to ${12 * P.menuCard} GEL. If you don't have a digital menu yet, the website is separate: ${P.menuSite} GEL once and ${P.menuSiteMonthly} GEL a month.`,
+  },
+  {
+    qGe: 'ტაქსისტი ან კურიერი ვარ. როგორ მივიღო უნაღდო გადახდა ტერმინალის გარეშე?',
+    qEn: 'I drive a taxi or deliver. How can I take cashless payment without a terminal?',
+    aGe: `გადახდის ბარათით, ${P.payment}₾. კლიენტი ტელეფონს ადებს და თანხა პირდაპირ შენს ანგარიშზე ირიცხება. TBC-ზე საკომისიო 0₾-ია, საქართველოს ბანკზე 1₾ თითო გადახდაზე.`,
+    aEn: `With a payment card, ${P.payment} GEL. The customer taps their phone and the money goes straight to your account. The fee is 0 GEL with TBC and 1 GEL per payment with Bank of Georgia.`,
+  },
+  {
+    qGe: 'აპარტამენტს ან კოტეჯს ვაქირავებ. სტუმრისთვის რა გამოვიყენო?',
+    qEn: 'I rent out an apartment or cottage. What should I use for guests?',
+    aGe: `ერთი ბარათი, სადაც Wi-Fi, შენი გვერდი და შეფასება ერთადაა. ცალი ${P.allInOne}₾ ღირს. სტუმარი პაროლს აღარ გკითხავს.`,
+    aEn: `One card with your Wi-Fi, your page and your review link together. It costs ${P.allInOne} GEL each, and guests no longer ask for the password.`,
+  },
+]
+
+export const PRICES_FAQ: Faq[] = [
+  {
+    qGe: 'რა ღირს NFC ბარათი საქართველოში?',
+    qEn: 'How much does an NFC card cost in Georgia?',
+    aGe: `QRebi-ში NFC ბარათი ${P.reviewPlain}₾-დან ღირს. შენი ლოგოთი ან სადგამით ${P.customDesign}₾, გადახდის ბარათი ${P.payment}₾.`,
+    aEn: `At QRebi an NFC card starts from ${P.reviewPlain} GEL. With your logo or a stand it is ${P.customDesign} GEL, and a payment card is ${P.payment} GEL.`,
+  },
+  {
+    qGe: 'ბარათს თვიური გადასახადი აქვს?',
+    qEn: 'Is there a monthly fee for the card?',
+    aGe: 'არა. ბარათს ერთხელ ყიდულობ, თვიური გადასახადი და ვადა არ აქვს. თვიური გადასახადი მხოლოდ ციფრული მენიუს საიტს და მიმტანის გამოძახებას აქვს.',
+    aEn: 'No. You buy the card once, with no monthly fee and no expiry. Only the digital menu website and the waiter call have a monthly fee.',
+  },
+  {
+    qGe: 'როგორ გადავიხადო?',
+    qEn: 'How do I pay for my order?',
+    aGe: 'ნაღდი ფულით კურიერთან ან ონლაინ გადარიცხვით. შენ ირჩევ.',
+    aEn: 'In cash to the courier or by online bank transfer. You choose.',
+  },
+  {
+    qGe: 'მიტანა ფასში შედის?',
+    qEn: 'Is delivery included in the price?',
+    aGe: 'არა, მიტანა ცალკე ემატება. ვაგზავნით მთელ საქართველოში და ზუსტ თანხას შეკვეთისას გეტყვით.',
+    aEn: 'No, delivery is added separately. We ship across Georgia and tell you the exact amount when you order.',
+  },
+  {
+    qGe: 'როგორ შევუკვეთო?',
+    qEn: 'How do I order?',
+    aGe: 'მოგვწერე WhatsApp-ზე ან დაგვირეკე: +995 592 10 54 19. გამოგვიგზავნე ლოგო და ბმული, რომელიც ბარათმა უნდა გახსნას. დიზაინს დაბეჭდვამდე გაჩვენებთ.',
+    aEn: 'Message us on WhatsApp or call +995 592 10 54 19. Send your logo and the link the card should open. We show you the design before we print.',
+  },
+]
