@@ -18,12 +18,37 @@ const GAP = 10 // must match --gap in globals.css
 const AUTOPLAY_MS = 3400
 const RESUME_MS = 5000
 
-/** The places shelf as a carousel: drifts card by card on its own, and hands
- *  over to the visitor the moment they touch, scroll, or use the arrows. */
+/** The places shelf as an endless carousel: the six places are laid down
+ *  twice, and once the scroll passes the end of the first set the position is
+ *  moved back by exactly one set. The card under the cursor does not move, so
+ *  the seam is invisible and the shelf never hits a wall or snaps to 0.
+ *
+ *  Drifts card by card on its own, and hands over to the visitor the moment
+ *  they touch, scroll, or use the arrows. */
 export default function Gallery() {
   const track = useRef<HTMLDivElement>(null)
   const hovering = useRef(false)
   const restUntil = useRef(0)
+  const hold = useRef(0)
+
+  /** width of one full set of places, i.e. half the duplicated track */
+  function setWidth() {
+    const el = track.current
+    return el ? el.scrollWidth / 2 : 0
+  }
+
+  /** Pull the position back into the first set. Assigning scrollLeft is
+   *  instant, and because the shift is exactly one set long the pixels under
+   *  the viewport are identical before and after.
+   *
+   *  Stepping backwards from the start deliberately parks on the threshold
+   *  for a moment, so it holds this off until that animation has landed. */
+  function normalise() {
+    const el = track.current
+    if (!el || Date.now() < hold.current) return
+    const set = setWidth()
+    if (set && el.scrollLeft >= set) el.scrollLeft -= set
+  }
 
   function step(dir: 1 | -1) {
     const el = track.current
@@ -31,17 +56,39 @@ export default function Gallery() {
     const card = el.querySelector('figure')
     if (!card) return
     const w = (card as HTMLElement).offsetWidth + GAP
-    const max = el.scrollWidth - el.clientWidth
-    let next = el.scrollLeft + dir * w
-    if (dir === 1 && el.scrollLeft >= max - 8) next = 0 // loop forward
-    if (dir === -1 && el.scrollLeft <= 8) next = max // loop back
-    el.scrollTo({ left: next, behavior: 'smooth' })
+    // going back from the very start: jump forward one whole set first, so
+    // there is track behind us to scroll into
+    if (dir === -1 && el.scrollLeft < w) {
+      hold.current = Date.now() + 900
+      el.scrollLeft += setWidth()
+    }
+    el.scrollTo({ left: el.scrollLeft + dir * w, behavior: 'smooth' })
   }
 
   /** any manual interaction parks the autoplay for a while */
   function rest() {
     restUntil.current = Date.now() + RESUME_MS
   }
+
+  useEffect(() => {
+    const el = track.current
+    if (!el) return
+    // Wrapping happens on every scroll, not only on the arrows, so a swipe
+    // that carries past the seam wraps too. Reduced motion still gets this.
+    let raf = 0
+    const onScroll = () => {
+      if (raf) return
+      raf = requestAnimationFrame(() => {
+        raf = 0
+        normalise()
+      })
+    }
+    el.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      el.removeEventListener('scroll', onScroll)
+      if (raf) cancelAnimationFrame(raf)
+    }
+  }, [])
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -73,8 +120,8 @@ export default function Gallery() {
         onMouseLeave={() => (hovering.current = false)}
       >
         <div className="gallery-track">
-          {PLACES.map((p) => (
-            <figure key={p.src}>
+          {[...PLACES, ...PLACES].map((p, i) => (
+            <figure key={p.src + i} aria-hidden={i >= PLACES.length || undefined}>
               <Image
                 src={p.src}
                 alt={`QRebi ბარათი, ${p.ge}`}

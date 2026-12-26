@@ -69,7 +69,7 @@ body.lang-en .en{display:inline}
    size, never in a second typeface — the brandbook only has one.        */
 h1{font-size:clamp(34px,5.6vw,62px);line-height:1.14;font-weight:900;
    letter-spacing:-.034em;text-wrap:balance}
-h2{font-size:clamp(29px,4.2vw,52px);line-height:1.2;font-weight:900;
+h2{font-size:clamp(29px,4.2vw,52px);line-height:1.28;font-weight:900;
    letter-spacing:-.03em;text-wrap:balance}
 h3{font-size:clamp(18px,1.5vw,21px);font-weight:800;letter-spacing:-.012em;line-height:1.3}
 p{text-wrap:pretty}
@@ -80,17 +80,18 @@ p{text-wrap:pretty}
    fills the font's reported box (1.36em here), which put a third of an em of
    empty gold above every marked word. The band is sized to the ink instead,
    so it sits on the letters and consecutive marked lines stay tight. */
-mark{color:var(--ink);padding-block:0;padding-inline:.18em;
+mark{color:var(--ink);padding-block:0;padding-inline:.22em;
   background:linear-gradient(var(--gold),var(--gold)) no-repeat;
-  background-size:100% 1.12em;background-position:0 .24em;
+  background-size:100% 1.26em;background-position:0 .17em;
   -webkit-box-decoration-break:clone;box-decoration-break:clone}
 
-/* the rotating platform name in the headline. The slot keeps the line's own
-   metrics (height:1lh, aligned to the top of the line box) so swapping words
-   never nudges the baseline; only its width moves. */
-.cycle{position:relative;display:inline-block;vertical-align:top;height:1lh;
-  transition:width .42s var(--ease-quint)}
-.cycle-sizer{visibility:hidden}
+/* The rotating word in the headline. The slot keeps the line's own metrics
+   (height:1lh, aligned to the top of the line box) so swapping words never
+   nudges the baseline, and it is sized to the longest word from the first
+   paint so the headline never reflows or gains a line mid-rotation. */
+.cycle{position:relative;display:inline-block;vertical-align:top;height:1lh}
+.cycle-sizer{display:block;visibility:hidden;height:0;overflow:hidden}
+.cycle-sizer>span{display:block;white-space:nowrap}
 .cycle-word{position:absolute;inset:0 auto auto 0;white-space:nowrap;
   animation:cycle-in .55s var(--ease-expo) both}
 @keyframes cycle-in{
@@ -119,7 +120,6 @@ mark{color:var(--ink);padding-block:0;padding-inline:.18em;
 .btn:active{transform:translateY(0) scale(.98);transition-duration:.1s}
 .btn-ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.42)}
 .btn-ghost:hover{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 2px #fff}
-.btn-ghost svg:first-child{fill:#25D366;stroke:none}
 .btn-gold{background:var(--gold);color:var(--ink)}
 .btn-ink{background:var(--purple);color:#fff}
 .btn-ink:hover{background:var(--purple-lift)}
@@ -185,11 +185,27 @@ body:not(.lang-en) .seg-en,body.lang-en .seg-ge{color:var(--on-dark-dim)}
 /* The right column runs to the viewport edge rather than stopping at the
    container, so the card reads as an object laid on the page instead of an
    asset parked in a box. The left column keeps the container's own margin. */
-.hero-grid{order:1;flex:1;display:flex;flex-direction:column;justify-content:center;
+.hero-grid{order:1;flex:1;display:grid;align-items:center;
+  gap:clamp(30px,4.5vw,64px);
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
   padding:clamp(48px,6vw,80px) var(--gut);
   max-width:1160px;margin-inline:auto;width:100%}
 .hero-copy{min-width:0;max-width:none}
-.hero h1{max-width:9.8em}
+/* The stage is painted once, here, and never crossfades. Only the props on top
+   of it do, so the letters and the light behind them stay dead still.
+
+   There is no frame and no clipping: the stage's own edges were dissolved into
+   this exact purple when the asset was built, so the picture has no border to
+   see. A soft cast under the props is what keeps them standing in the scene
+   rather than lying on top of it. */
+.hero-shot{position:relative;aspect-ratio:1/1;
+  background:url("/img/use-stage.webp") center/cover no-repeat}
+.hero-shot img{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;opacity:0;transition:opacity .8s var(--ease-quart);
+  filter:drop-shadow(0 22px 34px rgba(10,7,28,.42))}
+.hero-shot img.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.hero-shot img{transition:none}}
+.hero h1{max-width:11em;font-size:clamp(32px,4.8vw,56px)}
 .hero .lede,.hero-facts{color:rgba(255,255,255,.92)}
 .hero .lede{margin-top:clamp(20px,2.4vw,30px);max-width:44ch}
 .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:clamp(28px,3.4vw,38px)}
@@ -265,15 +281,9 @@ body:not(.lang-en) .seg-en,body.lang-en .seg-ge{color:var(--on-dark-dim)}
 /* ── proof ────────────────────────────────────────────────────────────
    The dark band that breaks up two white sections, and where the brand's
    core line finally gets to be the biggest thing on screen.            */
-.proof{display:grid;grid-template-columns:minmax(0,44%) minmax(0,56%);
-  background:var(--ink);color:#fff;align-items:stretch}
-.proof-shot{position:relative;min-height:clamp(420px,52vw,660px);overflow:hidden;background:var(--purple-deep)}
-.proof-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  object-position:50% 68%;filter:saturate(.95) contrast(1.04)}
-.proof-copy{padding:var(--sec) var(--gut) var(--sec) clamp(28px,4.5vw,64px);
-  max-width:44rem}
-.proof-copy>.btn{margin-top:clamp(28px,3.4vw,38px)}
-
+.svc-sec{padding-block:var(--sec);background:var(--ink);color:#fff}
+.svc-sec .sec-lede{color:var(--on-dark)}
+.svc-sec .included{max-width:900px}
 .included{margin-top:clamp(30px,4vw,44px);display:flex;flex-direction:column}
 .included li{display:flex;gap:clamp(14px,1.8vw,20px);padding:clamp(18px,2.4vw,24px) 0;
   border-top:1px solid rgba(255,255,255,.18)}
@@ -282,12 +292,12 @@ body:not(.lang-en) .seg-en,body.lang-en .seg-ge{color:var(--on-dark-dim)}
   color:var(--gold);box-shadow:inset 0 0 0 2px rgba(245,179,1,.45)}
 .inc-icon svg{width:23px;height:23px}
 .included h3{color:#fff}
-.included p{margin-top:7px;font-size:15.5px;line-height:1.55;color:var(--on-dark-dim);max-width:44ch}
+.included p{margin-top:7px;font-size:15.5px;line-height:1.55;color:var(--on-dark);max-width:44ch}
 
 /* ── places ───────────────────────────────────────────────────────────
    A carousel that advances card by card on its own; the visitor can take
    over at any moment — swipe, wheel, or the two hard-edged arrows.     */
-.places{padding-block:var(--sec);--card:clamp(244px,30vw,392px);--gap:10px}
+.places{padding:var(--sec) 0 clamp(46px,6vw,80px);--card:clamp(244px,30vw,392px);--gap:10px}
 .gallery-shell{position:relative;margin-top:clamp(34px,4vw,48px)}
 .gallery{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
   scrollbar-width:none;
@@ -372,7 +382,7 @@ body:not(.lang-en) .seg-en,body.lang-en .seg-ge{color:var(--on-dark-dim)}
 .contacts .wa{color:#12703A}
 
 form{background:var(--paper);padding:clamp(26px,3.4vw,38px) clamp(22px,3vw,34px);
-  display:flex;flex-direction:column;gap:16px;box-shadow:var(--shadow-hard)}
+  display:flex;flex-direction:column;gap:16px;box-shadow:var(--shadow-hard-sm)}
 label{display:flex;flex-direction:column;gap:7px;font-size:13.5px;font-weight:800;color:var(--text)}
 input[type=text],input[type=tel]{padding:15px 16px;border:2px solid var(--line);
   font-size:16px;font-family:inherit;color:var(--ink);outline:none;
@@ -391,7 +401,7 @@ form .btn{margin-top:4px}
 .success .tick svg{width:30px;height:30px}
 
 /* ── footer ───────────────────────────────────────────────────────────── */
-footer{background:var(--ink);color:var(--on-dark-dim);padding-block:clamp(34px,4vw,52px);
+footer{background:var(--ink);color:var(--on-dark);padding-block:clamp(34px,4vw,52px);
   font-size:14.5px}
 .foot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .foot-contacts{display:flex;gap:22px;flex-wrap:wrap;font-weight:700}
@@ -442,12 +452,14 @@ html.js [data-stagger].seen>*{animation:rise .65s var(--ease-quint) both;
       420  smallest phones — tighten the chrome, never the tap targets
    ═════════════════════════════════════════════════════════════════════ */
 @media (max-width:1080px){
-  .proof{grid-template-columns:minmax(0,40%) minmax(0,60%)}
 }
 
 @media (max-width:900px){
   .hero{min-height:0}
-  .hero{min-height:0}
+  /* the photo would push the buttons off the first screen on a phone */
+  .hero-grid{grid-template-columns:1fr}
+  .hero-shot,.demo{display:none}
+
   .hero-grid{order:1;justify-content:center;
     padding:clamp(54px,12vw,84px) var(--gut) clamp(52px,11vw,76px)}
   .hero .lede{margin-top:clamp(18px,4.5vw,26px)}
@@ -462,13 +474,9 @@ html.js [data-stagger].seen>*{animation:rise .65s var(--ease-quint) both;
   .step-n{margin-top:clamp(16px,2.6vw,24px)}
   .step p{max-width:46ch}
 
-  .proof{grid-template-columns:1fr}
-  .proof-shot{min-height:clamp(300px,62vw,460px)}
-  .proof-copy{padding:var(--sec) var(--gut);max-width:none}
-
-  .order-grid{grid-template-columns:1fr}
-  /* the form is the point of the section — put it above the phone numbers */
-  .order-form-col{order:-1}
+  .order-grid{grid-template-columns:minmax(0,1fr)}
+  /* the form used to come first, arriving with no explanation above it */
+  .order-form-col{order:0}
 }
 
 /* the nav runs out of room before the phone breakpoint does */
@@ -504,16 +512,19 @@ html.js [data-stagger].seen>*{animation:rise .65s var(--ease-quint) both;
   .rate.best{margin-inline:calc(var(--gut) * -1);padding-inline:var(--gut)}
 
   .contacts a{flex-direction:column;align-items:flex-start;gap:5px}
-  .foot{flex-direction:column;align-items:flex-start;gap:18px}
+  .foot{flex-direction:column;align-items:flex-start;gap:14px}
+  .foot-contacts{flex-direction:column;gap:9px}
+  .foot>span:last-child{padding-top:4px;border-top:1px solid rgba(255,255,255,.14);
+    width:100%;font-size:13px}
 }
 
 @media (max-width:420px){
   .nav{gap:10px;padding-inline:16px}
   .navlinks .btn{padding:8px 15px}
   .logo img{height:21px}
-  .navlinks{gap:11px}
-  .navphone{font-size:14px}
-  #langToggle{font-size:12.5px;gap:6px}
+  .navlinks{gap:15px}
+  .navphone{font-size:13.5px}
+  #langToggle{font-size:12.5px;gap:7px}
   .ticker li{font-size:14px}
   .ticker li svg{margin-inline:18px}
 }
@@ -540,6 +551,242 @@ html.js [data-stagger].seen>*{animation:rise .65s var(--ease-quint) both;
 
 
 
+/* ── what the card opens, in the hero ─────────────────────────────────
+   Five short chips do the job the rotating banner used to: they say at a
+   glance that this is not a single-purpose card. */
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;
+  margin-top:clamp(20px,2.4vw,28px);list-style:none}
+.hero-chips li{display:flex;align-items:center;gap:7px;
+  padding:7px 13px 8px;border:1px solid rgba(255,255,255,.28);border-radius:999px;
+  font-size:clamp(12.5px,1.05vw,13.5px);font-weight:700;color:#fff;
+  background:rgba(255,255,255,.07)}
+.hero-chips svg{width:15px;height:15px;color:var(--gold);flex:none}
+.hero-chips .more{border-style:dashed;color:rgba(255,255,255,.72);background:none}
+
+/* ── one card, many jobs ──────────────────────────────────────────────
+   Six equal cells, because the whole claim is that no single one of them
+   is the product. The review sits third, not first. */
+.uses-sec{padding-block:var(--sec);background:var(--ink);color:#fff}
+.uses-sec .sec-lede{color:var(--on-dark)}
+.uses{display:grid;gap:clamp(14px,2vw,22px);margin-top:clamp(34px,4.5vw,52px);
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));list-style:none}
+.uses li{padding:clamp(22px,2.4vw,30px);
+  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.035)}
+.use-ico{display:grid;place-items:center;width:44px;height:44px;
+  margin-bottom:16px;color:var(--gold);border:1px solid rgba(233,180,76,.42)}
+.use-ico svg{width:22px;height:22px}
+.uses h3{font-size:clamp(17px,1.5vw,19px);font-weight:800}
+.uses h3{color:#fff}
+.uses p{margin-top:8px;font-size:15px;line-height:1.6;color:var(--on-dark)}
+
+/* ── the menu system ──────────────────────────────────────────────────
+   Two real phones from a live client, not a mock-up, because the claim is
+   that this thing already exists and is running. */
+.menu-sec{padding-block:var(--sec)}
+.menu-grid{display:grid;gap:clamp(34px,5vw,72px);align-items:center;
+  grid-template-columns:minmax(0,1fr) minmax(0,.82fr)}
+.menu-copy .kicker{margin-bottom:18px}
+.menu-points{margin-top:clamp(26px,3vw,36px);display:grid;
+  gap:clamp(16px,1.8vw,22px);list-style:none}
+.menu-points li{display:flex;gap:15px;align-items:flex-start}
+.menu-points h3{font-size:clamp(16px,1.4vw,18px);font-weight:800}
+.menu-points p{margin-top:5px;font-size:15px;line-height:1.6;color:var(--muted)}
+.menu-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(28px,3.4vw,38px)}
+.menu-shots{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(8px,1.2vw,14px)}
+.menu-shots img{width:100%;height:auto;border-radius:14px;
+  box-shadow:0 24px 60px rgba(20,10,50,.28)}
+.menu-shots img:nth-of-type(2){margin-top:clamp(14px,2vw,26px)}
+.menu-shots img:nth-of-type(3){margin-top:clamp(28px,4vw,52px)}
+.menu-shots figcaption{grid-column:1 / -1;margin-top:14px;text-align:center;
+  font-size:13px;font-weight:600;color:var(--muted)}
+
+/* Proof, stated plainly next to the screenshots it refers to. */
+.proof-line{display:flex;align-items:flex-start;gap:10px;
+  margin-top:clamp(20px,2.6vw,28px);padding:14px 16px;
+  border:1px solid var(--line);background:var(--lilac);
+  font-size:14.5px;line-height:1.5;color:var(--text)}
+.proof-line svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--purple)}
+.proof-line b{font-weight:800}
+
+/* ── hero demo: one phone, four screens ──────────────────────────────── */
+.demo{display:grid;justify-items:center;gap:14px}
+.demo-stage{position:relative;width:min(100%,290px);padding:0 0 0}
+.demo-card{position:absolute;left:-34px;bottom:40px;z-index:2;display:flex;align-items:center;gap:8px;
+  padding:14px 18px 15px;background:var(--gold);color:var(--ink);transform:rotate(-9deg);
+  box-shadow:0 18px 30px rgba(10,7,28,.45);font-size:15px;font-weight:900;letter-spacing:-.01em}
+.demo-card svg{width:24px;height:24px}
+.demo-phone{position:relative;width:100%;aspect-ratio:9/18.2;padding:11px;background:var(--ink);
+  border-radius:40px;box-shadow:0 34px 60px rgba(10,7,28,.55),inset 0 0 0 2px rgba(255,255,255,.12)}
+.demo-notch{position:absolute;top:18px;left:50%;z-index:3;width:84px;height:22px;transform:translateX(-50%);
+  background:var(--ink);border-radius:999px}
+.demo-screen{position:relative;width:100%;height:100%;overflow:hidden;border-radius:30px;background:#fff;color:var(--ink)}
+.ds{position:absolute;inset:0;padding:54px 22px 22px;opacity:0;transform:translateY(10px);
+  transition:opacity .5s var(--ease-quart),transform .5s var(--ease-quart);pointer-events:none}
+.ds.on{opacity:1;transform:none}
+.ds-menu{padding:34px 0 0;background:#E8E1D5}
+.ds-menu img{width:100%;height:100%;object-fit:cover;object-position:top}
+.demo-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;list-style:none}
+.demo-tabs button{padding:8px 14px 9px;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;
+  background:none;color:rgba(255,255,255,.82);font:inherit;font-size:13px;font-weight:800;cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s}
+.demo-tabs button.on{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.ds{transition:none}}
+
+/* ── hero: pick your job ─────────────────────────────────────────────
+   Visitors arrive for one thing. Five tiles, each a plain link to the
+   section that answers it, so nobody has to read the page to find theirs. */
+.intents-h{margin-top:clamp(22px,2.6vw,30px);font-size:13px;font-weight:800;
+  letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.78)}
+.intents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+  margin-top:10px;list-style:none}
+.intents li:last-child:nth-child(odd){grid-column:1 / -1}
+.intents a{display:flex;align-items:center;gap:12px;height:100%;
+  padding:12px 14px;background:#fff;color:var(--ink);
+  box-shadow:0 4px 0 rgba(10,7,28,.55);
+  transition:transform .2s var(--ease-quint),box-shadow .2s var(--ease-quint)}
+.intents a:hover{transform:translateY(-3px);box-shadow:0 7px 0 rgba(10,7,28,.55)}
+.intents a:active{transform:translateY(1px);box-shadow:0 2px 0 rgba(10,7,28,.55)}
+.intent-ico{flex:none;display:grid;place-items:center;width:40px;height:40px;
+  background:var(--ink);color:var(--gold)}
+.intent-ico svg{width:21px;height:21px}
+.intent-txt{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.intent-txt b{font-size:15px;font-weight:900;line-height:1.2;letter-spacing:-.01em}
+.intent-txt small{font-size:12.5px;font-weight:600;line-height:1.3;color:var(--muted)}
+.intent-go{flex:none;width:16px;height:16px;color:var(--purple)}
+@media (min-width:760px){.intent-go{display:none}
+  .intents a{padding:10px 14px}
+  .hero-grid{padding-block:clamp(28px,3.4vw,44px)}
+  .hero .kicker{margin-bottom:14px}
+  .hero .lede{margin-top:16px}}
+@media (max-width:759px){
+  /* two columns of compact tiles: icon over words, so nothing wraps to five lines */
+  .intents a{flex-direction:column;align-items:flex-start;gap:9px;padding:13px 13px 14px}
+  .intent-go{display:none}
+  .intents li:last-child:nth-child(odd) a{flex-direction:row;align-items:center}
+}
+.intent-txt b,.intent-txt small{overflow-wrap:anywhere}
+.hero .hero-cta{margin-top:clamp(20px,2.6vw,28px)}
+
+/* ── use-case sections ───────────────────────────────────────────────
+   Review, transfer, menu, social: one skeleton, so a visitor who has read
+   one knows where to look in the next. Copy on one side, the screen the
+   customer lands on, drawn, on the other. */
+.uc-sec{padding-block:var(--sec)}
+.uc-alt{background:var(--lilac)}
+.uc-grid{display:grid;gap:clamp(34px,5vw,72px);align-items:center;
+  grid-template-columns:minmax(0,1fr) minmax(0,.78fr)}
+.uc-flip{grid-template-columns:minmax(0,.78fr) minmax(0,1fr)}
+.uc-flip .uc-copy{order:2}
+.uc-flip .mock{order:1}
+.uc-copy .kicker{margin-bottom:18px}
+.who-h{margin-top:clamp(20px,2.4vw,28px);font-size:12.5px;font-weight:800;
+  letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px;list-style:none}
+.who li{padding:7px 13px 8px;border:1.5px solid var(--ink);font-size:13.5px;font-weight:700;
+  background:#fff}
+.uc-copy .menu-points{margin-top:clamp(22px,2.6vw,30px)}
+.mock{display:grid;justify-items:center;gap:16px;align-self:start;position:sticky;top:calc(var(--head) + 28px)}
+@media (max-width:900px){.mock{position:static}}
+.mock-phone{width:min(100%,330px);padding:24px 22px 22px;background:#fff;color:var(--ink);
+  border:3px solid var(--ink);box-shadow:var(--shadow-hard-sm)}
+.mock-top{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:800;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--purple)}
+.mock-top svg{width:18px;height:18px}
+.mock-name{margin-top:18px;font-size:21px;font-weight:900;line-height:1.2;letter-spacing:-.02em}
+.mock-sub{margin-top:6px;font-size:14.5px;font-weight:600;color:var(--muted)}
+.mock-stars{margin-top:14px;font-size:38px;line-height:1;letter-spacing:.08em;color:var(--gold)}
+.mock-btn{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;
+  padding:15px 18px 16px;background:var(--gold);color:var(--ink);font-size:16px;font-weight:900;
+  box-shadow:inset 0 0 0 2px var(--ink)}
+.mock-btn svg{width:21px;height:21px}
+.mock-banks,.mock-links{list-style:none;margin-top:16px;border-top:2px solid var(--ink)}
+.mock-banks li,.mock-links li{display:flex;align-items:center;gap:12px;padding:13px 0;
+  border-bottom:1px solid var(--line)}
+.mock-banks b{flex:none;min-width:3.7em;font-size:15px;font-weight:900}
+.mock-banks span{flex:1;min-width:0;font-size:12px;font-weight:600;color:var(--muted);
+  font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.mock-banks i{font-style:normal;font-size:22px;font-weight:900;color:var(--purple)}
+.mock-links b{flex:1;font-size:15px;font-weight:800}
+.mock-links span{font-size:13px;font-weight:600;color:var(--muted)}
+.mock figcaption{font-size:13px;font-weight:600;color:var(--muted);text-align:center}
+.pick-wide{grid-column:1 / -1}
+
+/* ── the questions that come before the phone call ────────────────── */
+.faq-sec{padding:var(--sec) 0 clamp(34px,5vw,64px);background:var(--lilac)}
+.order-sec{padding-top:clamp(34px,5vw,64px)}
+.faq{margin-top:clamp(30px,4vw,46px);display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));
+  gap:clamp(16px,2.2vw,26px) clamp(28px,4vw,56px);list-style:none}
+.faq li{padding-top:18px;border-top:1px solid var(--line)}
+.faq h3{font-size:clamp(16px,1.5vw,18px);font-weight:800;color:var(--ink)}
+.faq p{margin-top:7px;font-size:15px;line-height:1.6;color:var(--muted);max-width:46ch}
+
+/* what actually happens after the form, in three lines */
+.next-steps{margin-top:clamp(22px,3vw,30px);display:grid;gap:12px;list-style:none}
+.next-steps li{display:flex;align-items:flex-start;gap:12px;min-width:0;
+  font-size:15.5px;line-height:1.5;color:var(--text)}
+.next-steps li>span{min-width:0}
+.next-steps b{flex:none;display:grid;place-items:center;width:26px;height:26px;
+  background:var(--purple);color:#fff;font-size:13px;font-weight:800}
+
+
+/* which product they came for */
+.pick{margin-top:4px;border:none;padding:0;min-inline-size:0}
+.pick legend{padding:0 0 9px;font-size:13.5px;font-weight:700;color:var(--text)}
+.pick>div{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;min-width:0}
+.pick label{display:flex;flex-direction:row;align-items:center;
+  justify-content:center;gap:7px;
+  padding:10px 8px;cursor:pointer;border:1px solid var(--line);min-width:0;
+  font-size:13.5px;font-weight:700;color:var(--text);text-align:center;
+  line-height:1.3;transition:border-color .15s,background .15s}
+.pick label span{min-width:0}
+.pick input{accent-color:var(--purple);margin:0}
+.pick label:has(input:checked){border-color:var(--purple);background:var(--lilac)}
+
+
+/* the menu system is quoted per venue, so it sits apart from the unit tiers */
+.price-menu{display:flex;align-items:center;gap:clamp(14px,2vw,22px);
+  margin-top:clamp(18px,2.2vw,26px);padding:clamp(20px,2.4vw,28px);
+  color:#fff;border:1px dashed rgba(255,255,255,.38);
+  background:rgba(10,7,28,.26)}
+.pm-ico{display:grid;place-items:center;width:46px;height:46px;flex:none;
+  color:var(--gold);box-shadow:inset 0 0 0 2px rgba(245,179,1,.45)}
+.pm-ico svg{width:23px;height:23px}
+.pm-copy{flex:1;min-width:0}
+.pm-copy h3{font-size:clamp(16px,1.5vw,19px);font-weight:800;color:#fff}
+.pm-copy p{margin-top:5px;font-size:14.5px;line-height:1.55;color:var(--on-dark)}
+.pm-price{flex:none;font-size:clamp(15px,1.5vw,18px);font-weight:900;
+  color:var(--gold);white-space:nowrap}
+
+@media (max-width:900px){
+  /* the phones stack under the copy rather than shrinking to thumbnails */
+  .menu-grid{grid-template-columns:1fr}
+  .menu-shots{max-width:520px;margin-inline:auto}
+  .uc-grid,.uc-flip{grid-template-columns:1fr}
+  .uc-flip .uc-copy,.uc-flip .mock{order:0}
+
+  .price-menu{flex-direction:column;align-items:flex-start;gap:14px}
+  .pm-price{width:100%;text-align:left}
+}
+@media (max-width:900px){
+  /* the sticky bar is fixed over the page; without this the footer's last
+     line sits underneath it and can never be read */
+  body:has(.cta-bar.show){padding-bottom:78px}
+
+  /* six tall bordered cards in a column was a long, repetitive run */
+  .uses li{padding:clamp(16px,4vw,22px)}
+  .uses p{font-size:14.5px}
+  .use-ico{width:38px;height:38px;margin-bottom:12px}
+  .use-ico svg{width:19px;height:19px}
+}
+
+@media (max-width:560px){
+  .menu-cta{flex-direction:column;align-items:stretch}
+  .menu-cta .btn{width:100%;justify-content:center}
+  .pick>div{grid-template-columns:1fr}
+}
+
 /* ── hero background ──────────────────────────────────────────────────
    The three brand banners, stacked and crossfading with the headline.
    Each is art-directed: the wide crop on desktop, the square one on
@@ -548,63 +795,23 @@ html.js [data-stagger].seen>*{animation:rise .65s var(--ease-quint) both;
    object-position differs per breakpoint because the artwork is composed
    subject-right on the wide crop and subject-bottom on the square one;
    the copy sits opposite the subject in both cases.                     */
-/* Each banner sits on its own field colour, sampled from the artwork, so the
-   hero can carry that colour beyond the image: on phones the artwork only
-   occupies the lower band and this fills the rest, and on any width it keeps
-   the crop's edges from reading as a cut. */
-.hero-tint{position:absolute;inset:0;z-index:-2;pointer-events:none;
-  background:var(--purple);transition:background-color .9s var(--ease-quart)}
 @media (min-width:760px){
-  .hero-tint-google{background:#462C7D}
-  .hero-tint-tripadvisor{background:#1F754F}
-  .hero-tint-booking{background:#1A4378}
+  .hero-copy{max-width:min(100%,46rem)}
 }
-.hero-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.hero-bg picture{position:absolute;inset:0;display:block;opacity:0;
-  transition:opacity .9s var(--ease-quart)}
-.hero-bg picture.on{opacity:1}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 100%}
-@media (min-width:760px){
-  /* the banner is wider than the frame, so cover crops the sides: showing the
-     left of the image is what carries the card to the right, clear of the copy */
-  .hero-bg img{object-position:40% 50%}
-  /* wide enough for the longest platform name to sit beside "მეტი", still
-     well short of the card */
-  .hero-copy{max-width:min(100%,44rem)}
-}
-/* Phones: the square crop is composed subject-centre, so laying type over it
-   muddles both. The artwork takes the lower band instead and the type sits on
-   the field colour above it, with the two blended rather than butted. */
 @media (max-width:759px){
-  /* No banner on phones: it cost a screen of height before anyone reached the
-     price, and the arrows and dots have nothing left to steer once it is gone.
-     The headline still names the platform. */
-  .hero-bg{display:none}
-  .hero-scrim{display:none}
-
   /* Cut the hero down to one idea. Everything hidden here is said again within
      a screen or two: the second half of the lede appears in step 02 and in
      what's included, the kicker in the note under the gallery, and the facts
      strip is repeated verbatim by the gold ticker directly beneath it. */
   .wide-only{display:none}
-  .hero .kicker{display:none}
   .hero-facts{display:none}
+  .hero .kicker{font-size:11.5px;padding:6px 11px 7px}
+  /* all five jobs stay, tightened until they fit two tidy rows */
+  .hero-chips{gap:6px;margin-top:clamp(16px,4vw,22px)}
+  .hero-chips li{padding:6px 10px 7px;font-size:12px;gap:6px}
+  .hero-chips svg{width:13px;height:13px}
 }
 
-@media (prefers-reduced-motion:reduce){
-  .hero-bg picture,.hero-bg{transition:none}
-}
-
-/* Legibility over artwork that is busy on one side and open on the other.
-   Ink rather than a brand tint, because the field beneath it is purple,
-   green or blue depending on which banner is up. */
-.hero-scrim{position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(10,7,28,.62) 0%,rgba(10,7,28,.52) 40%,
-    rgba(10,7,28,.3) 68%,rgba(10,7,28,.12) 100%)}
-@media (min-width:760px){
-  .hero-scrim{background:linear-gradient(96deg,rgba(10,7,28,.9) 0%,rgba(10,7,28,.74) 34%,
-    rgba(10,7,28,.34) 62%,rgba(10,7,28,.06) 88%,transparent 100%)}
-}
 
 /* ── campaign ─────────────────────────────────────────────────────────
    One deadline, stated the same way everywhere: a percentage, what it
@@ -685,34 +892,44 @@ html.js [data-stagger].seen>*{animation:rise .65s var(--ease-quint) both;
   .offer-row .btn{width:100%}
 }
 
-/* ── hero banner controls ─────────────────────────────────────────────
-   In flow rather than floated over the artwork, so nothing is covered and
-   the buttons cannot land on the copy at any width. Same hard-edged
-   language as the gallery arrows. The dots are a position readout as much
-   as a control — arrows alone never say how many there are.            */
-.hero-nav{order:2;position:relative;z-index:1;display:flex;align-items:center;
-  gap:clamp(12px,1.8vw,20px);align-self:center;
-  margin-bottom:clamp(16px,2.2vw,26px)}
-.hero-arw{display:grid;place-items:center;width:46px;height:46px;padding:0;
-  border:none;cursor:pointer;background:var(--ink);color:var(--gold);
-  box-shadow:var(--shadow-hard-sm);
-  transition:background .2s,transform .2s var(--ease-quint)}
-.hero-arw:hover{background:var(--purple);transform:translateY(-2px)}
-.hero-arw:active{transform:translateY(0) scale(.96)}
-.hero-arw svg{width:18px;height:18px}
-.hero-prev svg{transform:rotate(180deg)}
-.hero-dots{display:flex;align-items:center;gap:7px}
-.hero-dot{width:10px;height:10px;padding:0;border:none;cursor:pointer;
-  background:rgba(255,255,255,.45);
-  transition:background .25s,width .3s var(--ease-quint)}
-.hero-dot:hover{background:rgba(255,255,255,.75)}
-.hero-dot.on{width:26px;background:var(--gold)}
 
-@media (max-width:759px){
-  /* nothing to steer once the banner is gone */
-  .hero-nav{display:none}
-}
-@media (prefers-reduced-motion:reduce){
-  .hero-arw:hover{transform:none}
-  .hero-dot{transition:background .25s}
-}
+
+/* ── /qr-menu: the page that is only about the digital menu ───────────── */
+.qm-hero{padding:calc(var(--head) + clamp(34px,5vw,64px)) 0 var(--sec)}
+.qm-grid{display:grid;gap:clamp(34px,5vw,72px);align-items:center;
+  grid-template-columns:minmax(0,1fr) minmax(0,.86fr)}
+.crumbs{display:flex;gap:8px;margin-bottom:22px;font-size:13px;font-weight:700;color:var(--muted)}
+.crumbs a{color:var(--purple)}
+.crumbs a:hover{text-decoration:underline}
+.qm h1{max-width:13em}
+.qm .lede{margin-top:clamp(18px,2.2vw,26px);color:var(--text)}
+.qm .menu-cta{margin-top:clamp(24px,3vw,34px)}
+.qm .uses-sec .who-h{color:var(--on-dark-dim)}
+.qm-points{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.qm .uses-sec .who{margin-bottom:0}
+@media (max-width:900px){.qm-grid{grid-template-columns:1fr}
+  .qm .menu-shots{max-width:520px;margin-inline:auto}}
+
+.uses-sec .who li{color:var(--ink)}
+
+/* ── /pay: what the NFC transfer card opens ───────────────────────────── */
+.pay{max-width:480px;margin-inline:auto;min-height:100svh;padding:clamp(28px,8vw,56px) 20px 40px}
+.pay-kick{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--purple)}
+.pay-name{margin-top:6px;font-size:clamp(28px,8vw,38px);line-height:1.15}
+.pay-h{font-size:22px;font-weight:900}
+.pay-sub{margin-top:8px;font-size:15.5px;color:var(--text)}
+.pay-list{list-style:none;margin-top:22px;display:grid;gap:14px}
+.pay-list li{padding:18px;background:#fff;border:2px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
+.pay-bank{font-size:13px;font-weight:800;color:var(--muted)}
+.pay-bank em{font-style:normal;color:#B3261E}
+.pay-iban{margin-top:6px;font-size:clamp(17px,5.2vw,21px);font-weight:900;letter-spacing:.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.pay-copy{display:block;width:100%;margin-top:14px;padding:15px 18px;background:var(--gold);color:var(--ink);font:inherit;font-weight:900;font-size:16px;border:2px solid var(--ink);cursor:pointer}
+.pay-copy:active{transform:translateY(1px)}.pay-copy:disabled{opacity:.4}
+.pay-how{list-style:decimal;margin-top:26px;padding-left:22px;display:grid;gap:8px;font-size:15px;color:var(--text)}
+.pay-fine{margin-top:18px;font-size:12.5px;color:var(--muted)}
+.pay-build{display:grid;gap:14px;align-content:start}
+.pay-build label{display:grid;gap:6px;font-size:13.5px;font-weight:800}
+.pay-build input,.pay-build textarea{padding:12px 14px;border:2px solid var(--ink);background:#fff;font:inherit;font-weight:600;font-size:15px;width:100%}
+.pay-build small.ok{color:#1B7A3A}.pay-build small.no{color:#B3261E}
+.pay-out{display:grid;gap:10px;margin-top:6px}
+.pay-open{font-weight:800;text-decoration:underline;font-size:14px}

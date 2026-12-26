@@ -19,6 +19,7 @@ export default function SiteRuntime() {
     const hero = document.querySelector('.hero')
     const bar = document.querySelector('.cta-bar')
     const observers: IntersectionObserver[] = []
+    const cleanups: (() => void)[] = []
 
     if (hero && 'IntersectionObserver' in window) {
       if (header) {
@@ -30,12 +31,49 @@ export default function SiteRuntime() {
         observers.push(io)
       }
       if (bar) {
+        let pastHero = false
+        let atForm = false
+        let reading = false
+        const paintAll = () =>
+          bar.classList.toggle('show', pastHero && !atForm && !reading)
+
         const io = new IntersectionObserver(
-          ([e]) => bar.classList.toggle('show', !e.isIntersecting),
+          ([e]) => { pastHero = !e.isIntersecting; paintAll() },
           { threshold: 0.15 },
         )
         io.observe(hero)
         observers.push(io)
+
+        let lastY = window.scrollY
+        let tick = false
+        const onScroll = () => {
+          if (tick) return
+          tick = true
+          requestAnimationFrame(() => {
+            tick = false
+            const y = window.scrollY
+            if (Math.abs(y - lastY) > 8) {
+              reading = y > lastY
+              lastY = y
+              paintAll()
+            }
+          })
+        }
+        window.addEventListener('scroll', onScroll, { passive: true })
+        cleanups.push(() => window.removeEventListener('scroll', onScroll))
+
+        // once the contact section is on screen the bar is only in the way:
+        // it points at a form the visitor is already looking at, and it sits
+        // on top of the last field while they fill it in
+        const order = document.getElementById('order')
+        if (order) {
+          const io2 = new IntersectionObserver(
+            ([e]) => { atForm = e.isIntersecting; paintAll() },
+            { threshold: 0 },
+          )
+          io2.observe(order)
+          observers.push(io2)
+        }
       }
     } else {
       // no hero on this page: the header has nothing to be transparent over
@@ -86,6 +124,7 @@ export default function SiteRuntime() {
 
     return () => {
       observers.forEach((io) => io.disconnect())
+      cleanups.forEach((f) => f())
       if (timer) clearTimeout(timer)
       document.documentElement.classList.remove('js')
     }

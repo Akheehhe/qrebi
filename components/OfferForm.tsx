@@ -46,7 +46,7 @@ export default function OfferForm() {
         <b className="offer-code">{code}</b>
         <p className="offer-note">
           <T
-            ge="უთხარი ეს კოდი შეკვეთისას — მიიღებ დამატებით ფასდაკლებას და უფასო მიწოდებას."
+            ge="უთხარი ეს კოდი შეკვეთისას და მიიღებ დამატებით ფასდაკლებას და უფასო მიწოდებას."
             en="Give this code when you order and you get the extra discount plus free delivery."
           />
         </p>

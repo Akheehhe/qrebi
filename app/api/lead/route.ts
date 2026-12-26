@@ -31,7 +31,7 @@ export async function POST(request: Request) {
     body = {}
   }
 
-  const { name = '', business = '', phone = '', maps = '', nomaps = false, address = '', website = '' } = body
+  const { name = '', business = '', phone = '', interest = '', website = '' } = body
 
   // honeypot: silently accept bots so they don't retry
   if (website) return Response.json({ ok: true }, { headers: CORS })
@@ -39,10 +39,7 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: 'missing-phone' }, { status: 400, headers: CORS })
   }
 
-  const mapsInfo = nomaps
-    ? `სჭირდება რეგისტრაცია რუკაზე, მისამართი: ${esc(address) || '-'}`
-    : esc(maps) || '-'
-  const line = `🟣 ახალი შეკვეთა: Qrebi.ge\n\n👤 ${esc(name) || '-'}\n🏢 ${esc(business) || '-'}\n📞 ${esc(phone)}\n🗺️ ${mapsInfo}`
+  const line = `🟣 ახალი მოთხოვნა: Qrebi.ge\n\n👤 ${esc(name) || '-'}\n🏢 ${esc(business) || '-'}\n📞 ${esc(phone)}\n🎯 ${esc(interest) || '-'}`
 
   const { TG_BOT_TOKEN, TG_CHAT_ID, RESEND_API_KEY, LEAD_EMAIL_FROM } = process.env
   const LEAD_EMAIL_TO = process.env.LEAD_EMAIL_TO || 'qrebinfc@gmail.com'

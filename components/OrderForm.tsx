@@ -22,6 +22,9 @@ export default function OrderForm() {
     const phone = String(data.get('phone') ?? '')
     const business = String(data.get('business') ?? '')
     const website = String(data.get('website') ?? '') // honeypot
+    // Which product they came for. Without it every lead starts with the same
+    // guessing question on the phone.
+    const interest = String(data.get('interest') ?? '')
 
     setStatus('sending')
 
@@ -36,6 +39,7 @@ export default function OrderForm() {
         სახელი: name,
         ბიზნესი: business,
         ტელეფონი: phone,
+        აინტერესებს: interest,
       }),
     })
       .then((r) => r.json())
@@ -45,7 +49,7 @@ export default function OrderForm() {
     const viaApi = fetch('/api/lead', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ name, phone, business, website }),
+      body: JSON.stringify({ name, phone, business, interest, website }),
     })
       .then(async (r) => r.ok && (await r.json())?.ok === true)
       .catch(() => false)
@@ -55,7 +59,7 @@ export default function OrderForm() {
     if (!ok) {
       setStatus('failed')
       const body = encodeURIComponent(
-        `სახელი: ${name}\nბიზნესი: ${business}\nტელეფონი: ${phone}`,
+        `სახელი: ${name}\nბიზნესი: ${business}\nტელეფონი: ${phone}\nაინტერესებს: ${interest}`,
       )
       window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(
         'ახალი შეკვეთა: Qrebi.ge',
@@ -127,6 +131,25 @@ export default function OrderForm() {
           placeholder="+995 5__ __ __ __"
         />
       </label>
+
+      {/* Three radios rather than a select: on a phone a select is a modal, and
+          the answer decides the whole first call. Default is "both", which is
+          the honest guess for someone who has just read the page. */}
+      <fieldset className="pick">
+        <legend><T ge="რა გაინტერესებს?" en="What are you interested in?" /></legend>
+        <div>
+          <label><input type="radio" name="interest" value="მენიუ / menu" />
+            <span><T ge="ციფრული მენიუ" en="Digital menu" /></span></label>
+          <label><input type="radio" name="interest" value="გადარიცხვის ბარათი / transfer card" />
+            <span><T ge="გადარიცხვა" en="Bank transfers" /></span></label>
+          <label><input type="radio" name="interest" value="შეფასების ბარათი / review card" />
+            <span><T ge="Google შეფასებები" en="Google reviews" /></span></label>
+          <label><input type="radio" name="interest" value="სოცქსელები / social card" />
+            <span><T ge="სოცქსელები" en="Social profiles" /></span></label>
+          <label className="pick-wide"><input type="radio" name="interest" value="სხვა ან ერთზე მეტი / other or several" defaultChecked />
+            <span><T ge="სხვა, ან ერთზე მეტი" en="Something else, or several" /></span></label>
+        </div>
+      </fieldset>
 
       {/* honeypot — bots fill it, api/lead silently accepts and drops them */}
       <input

@@ -6,15 +6,21 @@ export default function Header() {
   return (
     <header id="top">
       <div className="nav">
-        <a href="#top" className="logo" aria-label="QRebi.ge">
+        <a href="/#top" className="logo" aria-label="QRebi.ge">
           <Logo />
         </a>
         <nav className="navlinks">
-          <a className="navlink navhide" href="#how" data-spy="how">
-            <T ge="როგორ მუშაობს" en="How it works" />
+          <a className="navlink navhide" href="/#menu" data-spy="menu">
+            <T ge="მენიუ" en="Menu" />
           </a>
-          <a className="navlink navhide" href="#price" data-spy="price">
-            <T ge="ფასი" en="Pricing" />
+          <a className="navlink navhide" href="/#pay" data-spy="pay">
+            <T ge="გადარიცხვა" en="Transfers" />
+          </a>
+          <a className="navlink navhide" href="/#review" data-spy="review">
+            <T ge="შეფასება" en="Reviews" />
+          </a>
+          <a className="navlink navhide" href="/#social" data-spy="social">
+            <T ge="სოცქსელები" en="Social" />
           </a>
           <span className="navrule navhide" aria-hidden="true" />
           <a className="navphone" href={`tel:${PHONE}`}>
@@ -22,8 +28,8 @@ export default function Header() {
             {PHONE_DISPLAY}
           </a>
           <LangToggle />
-          <a className="btn navhide" href="#order">
-            <T ge="შეუკვეთე" en="Order" />
+          <a className="btn navhide" href="/#order">
+            <T ge="კონსულტაცია" en="Consultation" />
           </a>
         </nav>
       </div>

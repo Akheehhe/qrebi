@@ -1,29 +1,30 @@
 'use client'
 
-import { useLayoutEffect, useRef, useState } from 'react'
-import { PLATFORMS, usePlatformIndex } from './platform'
+import { USES, useUseIndex } from './platform'
+import { T } from './shared'
 
 /**
- * The words differ in width by half a headline, so the slot is measured and
- * its width transitioned; the sentence eases open and closed instead of
- * snapping. A hidden in-flow copy keeps the box the right size before the
- * first measurement, which is what server-rendered and no-JS visitors get.
+ * The slot holds every word at once, stacked, and shows one. That makes it as
+ * wide as the longest word from the first frame, so the headline never reflows
+ * mid-rotation and never drops an extra line on a narrow phone.
  */
 export default function Cycle() {
-  const i = usePlatformIndex()
-  const [w, setW] = useState<number>()
-  const word = useRef<HTMLSpanElement>(null)
-
-  // before paint, so the width transition starts from the previous value
-  useLayoutEffect(() => {
-    if (word.current) setW(word.current.getBoundingClientRect().width)
-  }, [i])
+  const i = useUseIndex()
 
   return (
-    <span className="cycle" style={w ? { width: `${w}px` } : undefined}>
-      <span className="cycle-sizer" aria-hidden="true">{PLATFORMS[0].name}</span>
-      <span key={i} ref={word} className="cycle-word">
-        {PLATFORMS[i].name}
+    <span className="cycle">
+      {/* Every word is laid down, in flow, so the slot is as wide as the
+          longest of them from the first paint. Only the active one is visible,
+          which is also what a server-rendered or no-JS visitor gets. */}
+      <span className="cycle-sizer" aria-hidden="true">
+        {USES.map((u) => (
+          <span key={u.slug}>
+            <T ge={u.ge} en={u.en} />
+          </span>
+        ))}
+      </span>
+      <span key={i} className="cycle-word">
+        <T ge={USES[i].ge} en={USES[i].en} />
       </span>
     </span>
   )

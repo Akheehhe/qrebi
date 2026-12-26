@@ -6,8 +6,8 @@ export default function StickyBar() {
   return (
     <>
       <div className="cta-bar">
-        <a className="btn" href="#order">
-          <T ge="შეუკვეთე · 50 ₾-დან" en="Order · from 50 ₾" />
+        <a className="btn" href="/#order">
+          <T ge="მიიღე კონსულტაცია" en="Get a consultation" />
         </a>
         <a className="wa-sq" href={WHATSAPP} target="_blank" rel="noopener" aria-label="WhatsApp">
           <WhatsAppIcon />
