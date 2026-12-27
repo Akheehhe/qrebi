@@ -8,10 +8,9 @@
 //   LEAD_EMAIL_TO   – recipient override (defaults to qrebinfc@gmail.com)
 //   LEAD_EMAIL_FROM – verified "from" (defaults to Resend's shared sender)
 
-const esc = (s: unknown) =>
-  String(s ?? '')
-    .replace(/[<>&]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' })[c] as string)
-    .slice(0, 200)
+// Both messages are plain text, so nothing is escaped. Line breaks are folded:
+// a field can not add lines of its own to the message.
+const esc = (s: unknown) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, 200)
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -19,25 +18,39 @@ const CORS = {
   'Access-Control-Allow-Headers': 'content-type',
 }
 
+/** What a visitor without scripts sees after pressing send. */
+function page(ok: boolean, status: number) {
+  const [ge, en] = ok
+    ? ['მივიღეთ! უახლოეს სამუშაო საათებში დაგირეკავთ.', 'Got it! We will call you during working hours.']
+    : ['ვერ გაიგზავნა. მოგვწერე WhatsApp-ზე ან დაგვირეკე: +995 592 10 54 19', 'Could not send. Message us on WhatsApp or call +995 592 10 54 19']
+  return new Response(
+    `<!doctype html><html lang="ka"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>QRebi</title><body style="margin:0;min-height:100vh;display:grid;place-content:center;gap:16px;padding:24px;background:#3F1C92;color:#fff;font:600 19px/1.5 system-ui,sans-serif;text-align:center"><p style="margin:0">${ge}</p><p style="margin:0;opacity:.85">${en}</p>${ok ? '' : '<p style="margin:0"><a style="color:#F5B301" href="https://wa.me/995592105419">WhatsApp</a></p>'}<p style="margin:0"><a style="color:#F5B301" href="/">qrebi.ge</a></p></body></html>`,
+    { status, headers: { 'content-type': 'text/html; charset=utf-8' } },
+  )
+}
+
 export async function OPTIONS() {
   return new Response(null, { status: 204, headers: CORS })
 }
 
 export async function POST(request: Request) {
+  // A plain form post means the page's scripts had not loaded yet when the
+  // visitor pressed send. It gets a page back instead of JSON.
+  const plain = !(request.headers.get('content-type') ?? '').includes('json')
   let body: Record<string, unknown> = {}
   try {
-    body = await request.json()
+    body = (plain ? Object.fromEntries(await request.formData()) : await request.json()) ?? {}
   } catch {
     body = {}
   }
+  const answer = (ok: boolean, status: number, error?: string) =>
+    plain ? page(ok, status) : Response.json(error ? { ok, error } : { ok }, { status, headers: CORS })
 
   const { name = '', business = '', phone = '', interest = '', website = '' } = body
 
   // honeypot: silently accept bots so they don't retry
-  if (website) return Response.json({ ok: true }, { headers: CORS })
-  if (!String(phone).trim()) {
-    return Response.json({ ok: false, error: 'missing-phone' }, { status: 400, headers: CORS })
-  }
+  if (website) return answer(true, 200)
+  if (String(phone).replace(/\D/g, '').length < 9) return answer(false, 400, 'missing-phone')
 
   const line = `🟣 ახალი მოთხოვნა: Qrebi.ge\n\n👤 ${esc(name) || '-'}\n🏢 ${esc(business) || '-'}\n📞 ${esc(phone)}\n🎯 ${esc(interest) || '-'}`
 
@@ -49,6 +62,7 @@ export async function POST(request: Request) {
     tasks.push(
       fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`, {
         method: 'POST',
+        signal: AbortSignal.timeout(8000),
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ chat_id: TG_CHAT_ID, text: line }),
       }),
@@ -59,6 +73,7 @@ export async function POST(request: Request) {
     tasks.push(
       fetch('https://api.resend.com/emails', {
         method: 'POST',
+        signal: AbortSignal.timeout(8000),
         headers: { authorization: `Bearer ${RESEND_API_KEY}`, 'content-type': 'application/json' },
         body: JSON.stringify({
           from: LEAD_EMAIL_FROM || 'Qrebi <onboarding@resend.dev>',
@@ -70,9 +85,9 @@ export async function POST(request: Request) {
     )
   }
 
-  if (!tasks.length) return Response.json({ ok: false, error: 'not-configured' }, { headers: CORS })
+  if (!tasks.length) return answer(false, plain ? 503 : 200, 'not-configured')
 
   const results = await Promise.allSettled(tasks)
   const delivered = results.some((r) => r.status === 'fulfilled' && r.value.ok)
-  return Response.json({ ok: delivered }, { status: delivered ? 200 : 502, headers: CORS })
+  return answer(delivered, delivered ? 200 : 502)
 }

@@ -1,77 +1,115 @@
+import Image from 'next/image'
 import JsonLd from './JsonLd'
 import { Arrow } from './icons'
-import { T } from './shared'
+import { Guides, OrderSection, OtherCards, Steps } from './sections'
+import { T, WhatsAppIcon } from './shared'
 import type { Faq } from '@/lib/faq'
+import { at, type Lang } from '@/lib/lang'
+import { page, type PageKey } from '@/lib/pages'
 import { breadcrumbJsonLd, faqJsonLd } from '@/lib/seo'
 
 type Bi = { ge: React.ReactNode; en: React.ReactNode }
 
-/* The skeleton shared by the pages that answer one subject in full: what it is
-   and what it costs at the top, then every question with its whole answer.
-   It is written for a person first; an AI assistant reads exactly the same. */
+/* The skeleton shared by the pages that answer one subject in full: what it is,
+   what it looks like and what it costs at the top, then every question with its
+   whole answer, then how to order. It is written for a person first; an AI
+   assistant reads exactly the same. */
 export default function AnswerPage(p: {
-  path: string
-  crumb: { ge: string; en: string }
-  icon: React.ReactNode
+  lang: Lang
+  page: PageKey
   h1: Bi
   lede: Bi
-  cta: { ge: string; en: string }
-  second: { ge: string; en: string; href: string }
+  /** the figure stamped on the photo, and the words beside the order button */
+  price?: { ge: string; en: string }
+  priceNote?: Bi
+  photo?: { src: string; ge: string; en: string; tagGe?: string; tagEn?: string; plain?: boolean }
+  /** a working tool in place of the photo */
+  aside?: React.ReactNode
+  /** links in place of the order button, on pages that teach rather than sell */
+  jump?: { ge: string; en: string; href: string }[]
+  /** the WhatsApp chat this page's buttons open */
+  order: string
+  second?: { ge: string; en: string; href: string }
   who?: { ge: string; en: string }[]
-  visual: React.ReactNode
   faqTitle: Bi
   faq: Faq[]
   /** sections between the top and the questions */
   children?: React.ReactNode
   /** further questions the page shows elsewhere, for the structured data */
   moreFaq?: Faq[]
+  steps?: boolean
 }) {
+  const { lang } = p
+  const me = page(p.page)
+  const second = p.second ?? { ge: 'ყველა ფასი', en: 'All prices', href: at(lang, '/prices') }
   return (
     <>
-      <JsonLd data={faqJsonLd([...p.faq, ...(p.moreFaq ?? [])])} />
-      <JsonLd data={breadcrumbJsonLd([{ name: 'QRebi', path: '/' }, { name: p.crumb.ge, path: p.path }])} />
+      <JsonLd data={faqJsonLd([...p.faq, ...(p.moreFaq ?? [])], lang)} />
+      <JsonLd data={breadcrumbJsonLd([{ name: 'QRebi', path: '/' }, { name: lang === 'en' ? me.en : me.ge, path: me.path }], lang)} />
 
       <main className="qm">
         <section className="qm-hero">
           <div className="wrap qm-grid">
             <div>
               <nav className="crumbs" aria-label="breadcrumb">
-                <a href="/">QRebi</a><span aria-hidden="true">/</span>
-                <span><T {...p.crumb} /></span>
+                <a href={at(lang, '/')}>QRebi</a><span aria-hidden="true">/</span>
+                <span aria-current="page"><T ge={me.ge} en={me.en} /></span>
               </nav>
-              <p className="kicker">{p.icon}<T {...p.crumb} /></p>
               <h1><T {...p.h1} /></h1>
               <p className="lede"><T {...p.lede} /></p>
-              {p.who && (
+              {p.price && p.priceNote && !p.jump && (
                 <>
-                  <p className="who-h"><T ge="ვისთვისაა" en="Who it is for" /></p>
-                  <ul className="who">
-                    {p.who.map((w) => (
-                      <li key={w.en}><T ge={w.ge} en={w.en} /></li>
-                    ))}
-                  </ul>
+                  <p className="page-price"><b><T {...p.price} /></b><span><T {...p.priceNote} /></span></p>
+                  <div className="menu-cta">
+                    <a className="btn btn-gold" href={p.order} target="_blank" rel="noopener">
+                      <WhatsAppIcon /><T ge="შეუკვეთე WhatsApp-ზე" en="Order on WhatsApp" />
+                    </a>
+                    <a className="btn btn-line" href={second.href}
+                      {...(second.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}><T ge={second.ge} en={second.en} /></a>
+                  </div>
                 </>
               )}
-              <div className="menu-cta">
-                <a className="btn btn-gold" href="/#order"><T {...p.cta} /><Arrow /></a>
-                <a className="btn btn-line" href={p.second.href}><T ge={p.second.ge} en={p.second.en} /></a>
-              </div>
+              {p.jump && (
+                <ul className="jump">
+                  {p.jump.map((j) => <li key={j.href}><a href={j.href}><T ge={j.ge} en={j.en} /><Arrow /></a></li>)}
+                </ul>
+              )}
+              {p.who && (
+                <p className="who-line">
+                  <b><T ge="ვისთვის:" en="For:" /></b>{' '}
+                  {p.who.map((w) => (lang === 'en' ? w.en : w.ge)).join(', ')}
+                </p>
+              )}
             </div>
-            {p.visual}
+            {p.aside}
+            {p.photo && (
+              <figure className="page-shot">
+                <Image src={p.photo.src} alt={lang === 'en' ? p.photo.en : p.photo.ge} preload fetchPriority="high"
+                  width={1400} height={1050} sizes="(max-width:900px) 94vw, 560px" />
+                {p.price && !p.photo.plain && (
+                  <figcaption className="show-tag">
+                    <small><T ge={p.photo.tagGe ?? me.ge} en={p.photo.tagEn ?? me.en} /></small>
+                    <b><T {...p.price} /></b>
+                  </figcaption>
+                )}
+              </figure>
+            )}
           </div>
         </section>
 
         {p.children}
+        {p.steps !== false && <Steps menu={p.page === 'menu'} />}
 
         <section className="faq-sec">
           <div className="wrap">
             <h2 data-rise><T {...p.faqTitle} /></h2>
             <AnswerList items={p.faq} />
-            <div className="menu-cta">
-              <a className="btn btn-gold" href="/#order"><T ge="დაგვიტოვე ნომერი" en="Leave your number" /><Arrow /></a>
-            </div>
           </div>
         </section>
+
+        <OtherCards now={p.page} lang={lang} />
+        <Guides now={p.page} lang={lang} />
+        <OrderSection lang={lang} from={p.page} href={p.order} />
       </main>
     </>
   )

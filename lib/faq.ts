@@ -1,99 +1,129 @@
-import { PRICES } from './prices'
+import { PRICES as P } from './prices'
 
-/* Questions people ask before they pick up the phone, shared by the home page
-   (where they are shown) and the structured data (where they are repeated for
-   search engines). Anything in structured data must be visible on the page,
-   so both read from this one list. */
+/* Questions people ask before they order, shared by the pages (where they are
+   shown), the structured data (where they are repeated for search engines) and
+   /llms.txt. Anything in structured data must be visible on the page, so all
+   of them read these lists. Only confirmed facts go here. */
 export type Faq = { qGe: string; qEn: string; aGe: string; aEn: string }
 
 export const FAQ: Faq[] = [
   {
-    qGe: 'აპლიკაციის ჩამოტვირთვა სჭირდება კლიენტს?',
+    qGe: 'რა არის NFC ბარათი და როგორ მუშაობს?',
+    qEn: 'What is an NFC card and how does it work?',
+    aGe: `ბარათი, რომელშიც პატარა ჩიპია. კლიენტი ტელეფონს ადებს და იხსნება გვერდი, რომელიც შენ აირჩიე: გადახდა, Google შეფასება, Instagram ან მენიუ. ბარათზე QR კოდიც არის. ფასი ${P.reviewPlain}₾-დან იწყება.`,
+    aEn: `A card with a small chip inside. The customer holds their phone to it and the page you chose opens: payment, Google review, Instagram or a menu. The card also has a QR code. Prices start from ${P.reviewPlain} GEL.`,
+  },
+  {
+    qGe: 'კლიენტმა აპლიკაცია უნდა ჩამოტვირთოს?',
     qEn: 'Does the customer need to install an app?',
-    aGe: 'არა. ტელეფონს მიადებს ბარათს და გვერდი ბრაუზერში იხსნება. ჩამოსატვირთი არაფერია.',
-    aEn: 'No. They hold the phone near the card and the page opens in the browser. There is nothing to download.',
+    aGe: 'არა. კლიენტი ტელეფონს ბარათს ადებს და გვერდი ბრაუზერში იხსნება. ჩამოსატვირთი არაფერია.',
+    aEn: 'No. They hold the phone to the card and the page opens in the browser. There is nothing to download.',
   },
   {
-    qGe: 'რომელი ტელეფონები კითხულობენ ბარათს?',
+    qGe: 'რომელი ტელეფონი კითხულობს ბარათს?',
     qEn: 'Which phones can read the card?',
-    aGe: 'თანამედროვე iPhone-ები და Android-ის ტელეფონები NFC-ს კითხულობენ. ვისაც ძველი ტელეფონი აქვს, მისთვის ბარათს QR კოდსაც ვატანთ.',
-    aEn: 'Modern iPhones and Android phones read NFC. For older handsets we can put a QR code on the card as well.',
+    aGe: 'iPhone XS და უფრო ახალი, და NFC-იანი Android ტელეფონი ბარათს ერთი შეხებით კითხულობს. ყველა სხვა ტელეფონით კლიენტი ბარათზე დაბეჭდილ QR კოდს ასკანირებს.',
+    aEn: 'iPhone XS and newer, and Android phones with NFC, read the card in one tap. With any other phone the customer scans the QR code printed on it.',
   },
   {
-    qGe: 'გადარიცხვისას ფული ჩვენთან გადის?',
-    qEn: 'Does the money go through you when someone pays?',
-    aGe: 'არა. კლიენტი თავისი ბანკიდან პირდაპირ შენს ანგარიშზე რიცხავს. ბარათი მხოლოდ ანგარიშის ნომრებს აჩვენებს და ბანკის არჩევაში ეხმარება.',
-    aEn: 'No. The customer sends it from their own bank straight to your account. The card only shows your account numbers and helps them pick their bank.',
+    qGe: 'გადახდილი ფული ჯერ თქვენს ანგარიშზე ხვდება?',
+    qEn: 'Does the money pass through your account?',
+    aGe: 'არა. თანხა პირდაპირ შენს საბანკო ანგარიშზე ირიცხება. QRebi გადახდაში არ მონაწილეობს.',
+    aEn: 'No. The money goes straight to your bank account. QRebi takes no part in the payment.',
   },
   {
-    qGe: 'რამდენი ბანკის ანგარიში დაიდება ერთ ბარათზე?',
-    qEn: 'How many bank accounts fit on one card?',
-    aGe: 'რამდენიც გჭირდება. ნომრებს გვიგზავნი და ბარათის გვერდზე ჩავწერთ. ბარათზე პაროლი ან ბარათის მონაცემები არ იწერება.',
-    aEn: 'As many as you need. You send us the numbers and we put them on the card\'s page. No passwords or card details are ever stored on it.',
+    qGe: 'ერთი გადახდის ბარათი ორივე ბანკისთვის მეყოფა?',
+    qEn: 'Can one payment card work for both banks?',
+    aGe: `არა, თითო ბანკს თავისი ბარათი აქვს: ერთი TBC-ისთვის, ერთი საქართველოს ბანკისთვის. ცალი ${P.payment}₾ ღირს.`,
+    aEn: `No, each bank has its own card: one for TBC, one for Bank of Georgia. They cost ${P.payment} GEL each.`,
   },
   {
-    qGe: 'ბმულის შეცვლა თუ დამჭირდა, ახალი ბარათი უნდა ვიყიდო?',
-    qEn: 'If I want to change the link, do I need a new card?',
-    aGe: 'არა. ბმულს ნებისმიერ დროს ვცვლით, ბარათი კი იგივე რჩება. დღეს შეფასების გვერდს ხსნის, ხვალ მენიუს ან გადარიცხვის გვერდს.',
-    aEn: 'No. We change the link any time and the card stays the same. Today it opens a review page, tomorrow the menu or the transfer page.',
-  },
-  {
-    qGe: 'მენიუში კერძს და ფასს თვითონ შევცვლი?',
-    qEn: 'Can I change dishes and prices in the menu myself?',
-    aGe: 'დიახ. ცვლილება წამებში აისახება და მაშინვე ჩანს ყველა მაგიდაზე. ხელახლა ბეჭდვა აღარ არის საჭირო.',
-    aEn: 'Yes. A change takes seconds and shows on every table at once. Nothing needs reprinting.',
-  },
-  {
-    qGe: 'ბარათი ჩემი ლოგოთი იქნება?',
+    qGe: 'ბარათზე ჩემი ლოგო იქნება?',
     qEn: 'Will the card carry my logo?',
-    aGe: 'დიახ, ბარათს შენი ლოგოთი და შენი ფერებით ვამზადებთ.',
-    aEn: 'Yes, the card is made with your logo and your colours.',
+    aGe: `დიახ. Google შეფასების ბარათი სტანდარტული დიზაინით ${P.reviewPlain}₾ ღირს, შენი ლოგოთი და ფერებით ${P.customDesign}₾. დიზაინს დაბეჭდვამდე გაჩვენებთ.`,
+    aEn: `Yes. A Google review card is ${P.reviewPlain} GEL with the standard design and ${P.customDesign} GEL with your logo and colours. We show you the design before printing.`,
   },
   {
-    qGe: 'თბილისის გარეთ თუ აგზავნით?',
+    qGe: 'ბმული რომ შემეცვალოს, ახალი ბარათი დამჭირდება?',
+    qEn: 'If my link changes, will I need a new card?',
+    aGe: 'ბარათზე დაბეჭდილი QR კოდი ერთ ბმულს ხსნის. თუ ბმული შეგეცვალა, მოგვწერე და გეტყვით, იგივე ბარათი გამოგადგება თუ ახალი დაგჭირდება.',
+    aEn: 'The QR code printed on the card opens one link. If your link changes, message us and we will tell you whether the same card still works or you need a new one.',
+  },
+  {
+    qGe: 'თბილისის გარეთ აგზავნით?',
     qEn: 'Do you deliver outside Tbilisi?',
-    aGe: 'დიახ, მიწოდება მთელ საქართველოშია.',
-    aEn: 'Yes, we deliver across Georgia.',
+    aGe: 'დიახ, მთელ საქართველოში ვაგზავნით. მიტანა ცალკე ემატება და ზუსტ თანხას შეკვეთისას გეტყვით.',
+    aEn: 'Yes, we deliver across Georgia. Delivery is extra, and we tell you the exact amount when you order.',
+  },
+  {
+    qGe: 'როგორ გადავიხადო?',
+    qEn: 'How do I pay for my order?',
+    aGe: 'ნაღდი ფულით კურიერთან ან გადარიცხვით. შენ ირჩევ.',
+    aEn: 'In cash to the courier or by bank transfer. You choose.',
   },
 ]
 
-/** Questions about the digital menu itself: the page /qr-menu answers exactly
- *  what someone typing "QR მენიუ" or "ციფრული მენიუ რესტორნისთვის" wants to know. */
+/** Questions about the digital menu itself: what someone typing "QR მენიუ" or
+ *  "ციფრული მენიუ რესტორნისთვის" wants to know. */
 export const MENU_FAQ: Faq[] = [
   {
-    qGe: 'რა არის ციფრული მენიუ QR კოდით ან NFC ბარათით?',
-    qEn: 'What is a digital menu with a QR code or NFC card?',
-    aGe: 'ეს მენიუა, რომელიც სტუმრის ტელეფონში იხსნება. მაგიდაზე დევს NFC ბარათი ან QR კოდი, სტუმარი ტელეფონს მიაახლოებს ან დაასკანირებს და მენიუ ბრაუზერში იხსნება. აპლიკაციის ჩამოტვირთვა არ სჭირდება და ქაღალდის მენიუ აღარ არის საჭირო.',
-    aEn: 'It is a menu that opens on the guest\'s phone. An NFC card or QR code sits on the table; the guest taps or scans it and the menu opens in the browser. No app to download, no paper menu to reprint.',
+    qGe: 'რა ღირს ციფრული QR მენიუ რესტორნისთვის?',
+    qEn: 'How much does a digital QR menu cost?',
+    aGe: `მენიუს საიტი 18+ ენაზე, ფოტოებით ${P.menuSite}₾ ღირს ერთჯერადად და ${P.menuSiteMonthly}₾ თვეში. მაგიდის ბარათი NFC-ით და QR კოდით ცალკეა, ცალი ${P.menuCard}₾.`,
+    aEn: `The menu website, in 18+ languages with photos, costs ${P.menuSite} GEL once and ${P.menuSiteMonthly} GEL a month. Table cards with NFC and a QR code are separate, ${P.menuCard} GEL each.`,
   },
   {
-    qGe: 'QR კოდი სჯობს თუ NFC ბარათი?',
-    qEn: 'QR code or NFC card, which is better?',
-    aGe: 'ორივე ერთსა და იმავე მენიუს ხსნის. NFC-ზე სტუმარი ტელეფონს უბრალოდ მიადებს, QR-ზე კი დაასკანირებს. ამიტომ ბარათს ორივეს ვატანთ: თანამედროვე ტელეფონები NFC-ს კითხულობენ, ძველებს QR კოდი ეხმარება.',
-    aEn: 'Both open the same menu. With NFC the guest just holds the phone near the card; with QR they scan it. We put both on the card: modern phones read NFC, and older ones use the QR code.',
+    qGe: 'რა არის ციფრული მენიუ?',
+    qEn: 'What is a digital menu?',
+    aGe: 'მენიუ, რომელიც სტუმრის ტელეფონში იხსნება. მაგიდაზე ბარათი დგას, სტუმარი ტელეფონს ადებს ან QR კოდს ასკანირებს და მენიუ ბრაუზერში იხსნება. აპლიკაცია არ სჭირდება.',
+    aEn: 'A menu that opens on the guest\'s phone. A card stands on the table, the guest taps it or scans the QR code, and the menu opens in the browser. No app needed.',
+  },
+  {
+    qGe: 'QR კოდი სჯობს თუ NFC?',
+    qEn: 'QR code or NFC, which is better?',
+    aGe: 'ორივე ერთსა და იმავე მენიუს ხსნის. NFC უფრო სწრაფია: ტელეფონს ადებ და მორჩა. QR კოდი ნებისმიერ ტელეფონზე მუშაობს. ამიტომ ჩვენს ბარათზე ორივეა.',
+    aEn: 'Both open the same menu. NFC is faster: hold the phone to the card and that is it. A QR code works with any phone. So our card has both.',
   },
   {
     qGe: 'სტუმარს შეუძლია მენიუდანვე შეუკვეთოს?',
     qEn: 'Can guests order straight from the menu?',
-    aGe: 'დიახ. სტუმარი კალათაში აგროვებს კერძებს, ირჩევს მაგიდას და შეკვეთას აგზავნის. ჩვენს ცოცხალ მაგალითში, რესტორან „ჩიტო გვრიტოში“, შეკვეთა რესტორნის WhatsApp-ზე მიდის.',
-    aEn: 'Yes. The guest fills a basket, picks the table and sends the order. In our live example, Chito Gvrito restaurant, the order goes to the restaurant\'s WhatsApp.',
+    aGe: 'სტუმარი კერძებს სიაში აგროვებს და მზა სიას ოფიციანტს აჩვენებს. შეკვეთა რესტორნის WhatsApp-ზეც შეიძლება მიდიოდეს: ასე მუშაობს რესტორან „ჩიტო გვრიტოს“ მენიუ.',
+    aEn: 'Guests collect dishes in a list and show the finished list to the waiter. The order can also go to the restaurant\'s WhatsApp: the Chito Gvrito menu works that way.',
   },
   {
-    qGe: 'კერძს და ფასს თვითონ შევცვლი?',
-    qEn: 'Can I change dishes and prices myself?',
-    aGe: 'დიახ. ფასი ან კერძი წამებში იცვლება და მაშინვე ჩანს ყველა მაგიდაზე. ტიპოგრაფიაში ხელახლა დაბეჭდვა აღარ არის საჭირო.',
-    aEn: 'Yes. A price or a dish changes in seconds and shows on every table at once. Nothing needs reprinting.',
+    qGe: 'ფასი რომ შეიცვალოს, რამე ხელახლა უნდა დაიბეჭდოს?',
+    qEn: 'If a price changes, does anything need reprinting?',
+    aGe: 'არა. ცვლილება ონლაინ მენიუში შედის და მაშინვე ყველა მაგიდაზე ჩანს. ბარათი იგივე რჩება.',
+    aEn: 'No. The change is made in the online menu and shows on every table at once. The card stays the same.',
   },
   {
-    qGe: 'ვინ აწყობს მენიუს და რა ღირს?',
-    qEn: 'Who builds the menu, and what does it cost?',
-    aGe: `მენიუს სისტემას თავიდან ბოლომდე ჩვენ ვაწყობთ: შენი კერძებით, ფასებით და ბრენდის ფერებით. მენიუს საიტი 18+ ენაზე, ფოტოებით ${PRICES.menuSite}₾ ღირს ერთჯერადად და ${PRICES.menuSiteMonthly}₾ თვეში. დამატებებზე, მაგალითად მიმტანის გამოძახებაზე, ფასი ცალკეა: დატოვე ნომერი და დაგირეკავთ სამუშაო საათებში.`,
-    aEn: `We build the whole menu system for you: your dishes, your prices and your brand colours. The menu website, in 18+ languages with photos, costs ${PRICES.menuSite} GEL once and ${PRICES.menuSiteMonthly} GEL a month. Extras such as the waiter call are priced separately: leave your number and we will call you during working hours.`,
+    qGe: 'რა უნდა გამოგიგზავნოთ, რომ მენიუ ააწყოთ?',
+    qEn: 'What do you need from me to build the menu?',
+    aGe: 'შენი ახლანდელი მენიუს ფოტოც საკმარისია. კერძები და ფასები ჩვენ შეგვაქვს და თარგმანსაც ჩვენ ვაკეთებთ.',
+    aEn: 'A photo of your current menu is enough. We put in the dishes, the prices and the translation.',
   },
   {
-    qGe: 'რომელ ობიექტებს ერგება ციფრული მენიუ?',
-    qEn: 'Which venues is a digital menu suited to?',
-    aGe: 'რესტორანს, კაფეს, ბარს, სასტუმროს რესტორანს და საცხობს. ყველგან, სადაც სტუმარი მაგიდასთან ან დახლთან მენიუს ეძებს.',
-    aEn: 'Restaurants, cafés, bars, hotel restaurants and bakeries: anywhere a guest looks for the menu at a table or counter.',
+    qGe: 'რა დამიჯდება მენიუ 12-მაგიდიან რესტორანში?',
+    qEn: 'What does it cost for a restaurant with 12 tables?',
+    aGe: `მაგიდის 12 ბარათი ${12 * P.menuCard}₾ და მენიუს საიტი ${P.menuSite}₾: ერთჯერადად ${12 * P.menuCard + P.menuSite}₾, შემდეგ ${P.menuSiteMonthly}₾ თვეში. მიტანა ცალკე ემატება.`,
+    aEn: `12 table cards for ${12 * P.menuCard} GEL and the menu website for ${P.menuSite} GEL: ${12 * P.menuCard + P.menuSite} GEL once, then ${P.menuSiteMonthly} GEL a month. Delivery is extra.`,
+  },
+  {
+    qGe: 'ელექტრონული მენიუ სჯობს თუ დაბეჭდილი?',
+    qEn: 'Is a digital menu better than a printed one?',
+    aGe: 'ელექტრონულ მენიუში ფასი და კერძი ბეჭდვის გარეშე იცვლება, ფოტოები ეტევა და სტუმარი თავის ენაზე კითხულობს. დაბეჭდილი გამოადგება მას, ვისაც ტელეფონი არ აქვს ან არ უნდა, ამიტომ რამდენიმე ცალი მაინც დაიტოვე.',
+    aEn: 'In a digital menu prices and dishes change without printing, there is room for photos and guests read it in their own language. A printed menu still helps guests without a phone, so keep a few copies.',
+  },
+  {
+    qGe: 'რისგან მზადდება მენიუს ბარათი?',
+    qEn: 'What is the menu card made of?',
+    aGe: 'მყარი პლასტმასისგან: არ ტყდება და არ იმსხვრევა, ამიტომ დატვირთულ რესტორანშიც ძლებს.',
+    aEn: 'Hard plastic that does not crack or shatter, so it lasts in a busy restaurant.',
+  },
+  {
+    qGe: 'ოფიციანტის გამოძახება შეიძლება მაგიდიდან?',
+    qEn: 'Can guests call the waiter from the table?',
+    aGe: `დიახ, ეს ცალკე მომსახურებაა: დამონტაჟება ${P.waiter}₾ და შემდეგ ${P.waiterMonthly}₾ თვეში. სტუმარი ოფიციანტს მაგიდიდან იძახებს და გუნდი ხედავს, რომელ მაგიდასთან უნდა მივიდეს.`,
+    aEn: `Yes, as a separate service: ${P.waiter} GEL to install and then ${P.waiterMonthly} GEL a month. The guest calls from the table and your team sees which one.`,
   },
 ]

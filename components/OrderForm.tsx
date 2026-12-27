@@ -1,18 +1,36 @@
 'use client'
 
-import { useState } from 'react'
-import { EMAIL, T } from './shared'
+import { useEffect, useRef, useState } from 'react'
+import { EMAIL, T, WhatsAppIcon } from './shared'
+import { useLang } from './T'
 import { Check, NoFee } from './icons'
+import { wa } from '@/lib/contact'
+import type { PageKey } from '@/lib/pages'
 
 type Status = 'idle' | 'sending' | 'sent' | 'failed'
 
 /**
- * Two delivery channels race; one success is enough. If both fail we keep the
- * form, show the error, and open a prefilled mail draft so the lead is never
- * silently lost — same contract as the static build.
+ * Two delivery channels race and the first success is enough, so a slow one
+ * cannot hold the visitor. If both fail the form keeps what was typed and
+ * offers the same message on WhatsApp, so the lead is never lost.
  */
-export default function OrderForm() {
+/* what the visitor most likely came for, from the page they are on */
+const PICKS: { key: PageKey | 'other'; value: string; ge: string; en: string }[] = [
+  { key: 'payment', value: 'გადახდის ბარათი / payment card', ge: 'გადახდის ბარათი', en: 'Payment card' },
+  { key: 'review', value: 'შეფასების ბარათი / review card', ge: 'Google შეფასება', en: 'Google reviews' },
+  { key: 'social', value: 'სოცქსელები / social card', ge: 'სოცქსელი', en: 'Social media' },
+  { key: 'menu', value: 'მენიუ / menu', ge: 'ციფრული მენიუ', en: 'Digital menu' },
+  { key: 'other', value: 'სხვა ან ერთზე მეტი / other or several', ge: 'სხვა, ან ერთზე მეტი', en: 'Something else, or several' },
+]
+
+export default function OrderForm({ from = 'home' }: { from?: PageKey }) {
+  const en = useLang() === 'en'
+  const want: PageKey = from === 'pos' ? 'payment' : from === 'maps' ? 'review' : from
+  const first = PICKS.some((p) => p.key === want) ? want : 'other'
   const [status, setStatus] = useState<Status>('idle')
+  const [retry, setRetry] = useState('')
+  const done = useRef<HTMLDivElement>(null)
+  useEffect(() => { if (status === 'sent') done.current?.focus() }, [status])
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -24,12 +42,18 @@ export default function OrderForm() {
     const website = String(data.get('website') ?? '') // honeypot
     // Which product they came for. Without it every lead starts with the same
     // guessing question on the phone.
-    const interest = String(data.get('interest') ?? '')
+    const picked = String(data.get('interest') ?? '')
+    // and the page they wrote from, so it is clear which page brings clients
+    const interest = `${picked} · ${window.location.pathname}`
 
     setStatus('sending')
+    // not AbortSignal.timeout: iPhones before iOS 16 do not have it
+    const slow = new AbortController()
+    const timer = setTimeout(() => slow.abort(), 12000)
 
     const viaEmail = fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
       method: 'POST',
+      signal: slow.signal,
       headers: { 'content-type': 'application/json', accept: 'application/json' },
       body: JSON.stringify({
         _subject: `ახალი შეკვეთა: Qrebi.ge · ${name || phone}`,
@@ -48,22 +72,20 @@ export default function OrderForm() {
 
     const viaApi = fetch('/api/lead', {
       method: 'POST',
+      signal: slow.signal,
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ name, phone, business, interest, website }),
     })
       .then(async (r) => r.ok && (await r.json())?.ok === true)
       .catch(() => false)
 
-    const ok = (await Promise.all([viaEmail, viaApi])).some(Boolean)
+    const need = (p: Promise<boolean>) => p.then((x) => { if (!x) throw new Error('not delivered') })
+    const ok = await Promise.any([need(viaEmail), need(viaApi)]).then(() => true, () => false)
+    clearTimeout(timer)
 
     if (!ok) {
+      setRetry(wa([en ? 'Hello! I want to order.' : 'გამარჯობა! შეკვეთა მინდა.', name, business, phone, picked].filter(Boolean).join('\n')))
       setStatus('failed')
-      const body = encodeURIComponent(
-        `სახელი: ${name}\nბიზნესი: ${business}\nტელეფონი: ${phone}\nაინტერესებს: ${interest}`,
-      )
-      window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(
-        'ახალი შეკვეთა: Qrebi.ge',
-      )}&body=${body}`
       return
     }
     setStatus('sent')
@@ -71,15 +93,15 @@ export default function OrderForm() {
 
   if (status === 'sent') {
     return (
-      <div className="success" data-reveal>
+      <div className="success" role="status" tabIndex={-1} ref={done}>
         <span className="tick"><Check /></span>
         <h3 style={{ fontSize: 26 }}>
           <T ge="მიღებულია!" en="Got it!" />
         </h3>
         <p style={{ fontSize: 16, color: 'var(--text)' }}>
           <T
-            ge="დაგირეკავთ დღესვე სამუშაო საათებში."
-            en="We'll call you today during working hours."
+            ge="უახლოეს სამუშაო საათებში დაგირეკავთ."
+            en="We will call you during working hours."
           />
         </p>
       </div>
@@ -89,7 +111,7 @@ export default function OrderForm() {
   const sending = status === 'sending'
 
   return (
-    <form onSubmit={onSubmit} data-reveal noValidate={false}>
+    <form onSubmit={onSubmit} method="post" action="/api/lead">
       <label>
         <span>
           <T ge="სახელი" en="Your name" />
@@ -99,22 +121,18 @@ export default function OrderForm() {
           name="name"
           required
           autoComplete="name"
-          placeholder="გიორგი"
-          data-ph-ge="გიორგი"
-          data-ph-en="Giorgi"
+          placeholder={en ? 'e.g. Giorgi' : 'მაგ. გიორგი'}
         />
       </label>
       <label>
         <span>
-          <T ge="ბიზნესის სახელი" en="Business name" />
+          <T ge="ბიზნესის სახელი (არასავალდებულო)" en="Business name (optional)" />
         </span>
         <input
           type="text"
           name="business"
           autoComplete="organization"
-          placeholder="Cafe Vino"
-          data-ph-ge="Cafe Vino"
-          data-ph-en="Cafe Vino"
+          placeholder={en ? 'e.g. Cafe Vino' : 'მაგ. კაფე ვინო'}
         />
       </label>
       <label>
@@ -127,27 +145,24 @@ export default function OrderForm() {
           required
           inputMode="tel"
           autoComplete="tel"
-          pattern="[0-9 +()\-]{9,}"
-          placeholder="+995 5__ __ __ __"
+          pattern="(?:[^0-9]*[0-9]){9,15}[^0-9]*"
+          onInvalid={(e) => e.currentTarget.setCustomValidity(en ? 'Enter your phone number, e.g. 592 10 54 19' : 'ჩაწერე ტელეფონის ნომერი, მაგ. 592 10 54 19')}
+          onInput={(e) => e.currentTarget.setCustomValidity('')}
+          placeholder={en ? 'e.g. 592 10 54 19' : 'მაგ. 592 10 54 19'}
         />
       </label>
 
-      {/* Three radios rather than a select: on a phone a select is a modal, and
-          the answer decides the whole first call. Default is "both", which is
-          the honest guess for someone who has just read the page. */}
+      {/* radios rather than a select: on a phone a select is a modal, and the
+          answer decides the whole first call */}
       <fieldset className="pick">
         <legend><T ge="რა გაინტერესებს?" en="What are you interested in?" /></legend>
         <div>
-          <label><input type="radio" name="interest" value="მენიუ / menu" />
-            <span><T ge="ციფრული მენიუ" en="Digital menu" /></span></label>
-          <label><input type="radio" name="interest" value="გადარიცხვის ბარათი / transfer card" />
-            <span><T ge="გადარიცხვა" en="Bank transfers" /></span></label>
-          <label><input type="radio" name="interest" value="შეფასების ბარათი / review card" />
-            <span><T ge="Google შეფასებები" en="Google reviews" /></span></label>
-          <label><input type="radio" name="interest" value="სოცქსელები / social card" />
-            <span><T ge="სოცქსელები" en="Social profiles" /></span></label>
-          <label className="pick-wide"><input type="radio" name="interest" value="სხვა ან ერთზე მეტი / other or several" defaultChecked />
-            <span><T ge="სხვა, ან ერთზე მეტი" en="Something else, or several" /></span></label>
+          {PICKS.map((p) => (
+            <label key={p.key} className={p.key === 'other' ? 'pick-wide' : undefined}>
+              <input type="radio" name="interest" value={p.value} defaultChecked={p.key === first} />
+              <span><T ge={p.ge} en={p.en} /></span>
+            </label>
+          ))}
         </div>
       </fieldset>
 
@@ -161,31 +176,26 @@ export default function OrderForm() {
         style={{ position: 'absolute', left: -9999, width: 1, height: 1, opacity: 0 }}
       />
 
-      <p
-        className="reg-note"
-        role="status"
-        aria-live="polite"
-        style={{
-          display: status === 'failed' ? 'block' : 'none',
-          background: '#FDECEC',
-          color: '#B3261E',
-        }}
-      >
-        <T
-          ge="ვერ გაიგზავნა. სცადე თავიდან ან მოგვწერე WhatsApp-ზე: +995 592 10 54 19"
-          en="Couldn't send. Try again or message us on WhatsApp: +995 592 10 54 19"
-        />
-      </p>
+      <div className="form-fail" role="status" aria-live="polite">
+        {status === 'failed' && (
+          <>
+            <p><T ge="ვერ გაიგზავნა. რაც ჩაწერე, ადგილზეა: გამოგვიგზავნე WhatsApp-ით." en="Couldn't send. Your details are still here: send them on WhatsApp." /></p>
+            <a className="btn btn-gold" href={retry} target="_blank" rel="noopener">
+              <WhatsAppIcon /><T ge="გაგზავნა WhatsApp-ით" en="Send on WhatsApp" />
+            </a>
+          </>
+        )}
+      </div>
 
       <button type="submit" className="btn btn-ink" disabled={sending}>
-        {sending ? <T ge="იგზავნება…" en="Sending…" /> : <T ge="გაგზავნა" en="Send" />}
+        {sending ? <T ge="იგზავნება…" en="Sending…" /> : <T ge="დამირეკეთ" en="Call me" />}
       </button>
 
       <p className="form-foot">
         <NoFee />
         <T
-          ge="არავითარი ვალდებულება. წინასწარ არაფერს იხდი."
-          en="No obligation. You pay nothing upfront."
+          ge="ფორმა არაფერს გავალდებულებს. ვბეჭდავთ მხოლოდ მას შემდეგ, რაც დიზაინს დაადასტურებ."
+          en="Sending the form does not commit you to anything. We print only after you approve the design."
         />
       </p>
     </form>

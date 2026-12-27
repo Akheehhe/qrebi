@@ -1,21 +1,5 @@
-// Bilingual text. The CSS in globals.css shows one span and hides the other,
-// driven by the `lang-en` class on <body> — same mechanism as the static build,
-// so both languages are in the HTML for crawlers.
-export function T({ ge, en }: { ge: React.ReactNode; en: React.ReactNode }) {
-  return (
-    <>
-      <span className="ge">{ge}</span>
-      <span className="en">{en}</span>
-    </>
-  )
-}
-
-export const PHONE = '+995592105419'
-export const PHONE_DISPLAY = '592 10 54 19'
-export const EMAIL = 'qrebinfc@gmail.com'
-export const WHATSAPP =
-  'https://wa.me/995592105419?text=' +
-  encodeURIComponent('გამარჯობა! Qrebi ბარათი მაინტერესებს')
+export { T } from './T'
+export { EMAIL, PHONE, PHONE_DISPLAY, WHATSAPP } from '@/lib/contact'
 
 export function WhatsAppIcon(props: { className?: string }) {
   return (
@@ -29,14 +13,14 @@ export function WhatsAppIcon(props: { className?: string }) {
  *  Lifted from brandbook QRebi.pdf p2 (the white-on-Ink-Violet lockup) and
  *  given a real alpha channel, so the same file sits on the Cosmic Blue header
  *  and on the Ink Violet one without a plate showing behind it. */
-export function Logo({ className = 'logo' }: { className?: string }) {
+export function Logo() {
   return (
     <>
       <img
-        src="/img/logo-qrebi.webp"
+        src="/img/logo-qrebi-336.webp"
         alt="QRebi"
-        width={1672}
-        height={493}
+        width={336}
+        height={99}
         decoding="async"
       />
     </>

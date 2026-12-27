@@ -271,3 +271,32 @@ export function Pay({ className }: P) {
     </svg>
   )
 }
+
+/* — a shop front: awning, door — */
+export function Shop({ className }: P) {
+  return (
+    <svg className={className} {...box}>
+      <path d="M3.4 9.6 5 3.6h14l1.6 6M4.6 12v8.4h14.8V12M9.4 20.4v-5h5.2v5" />
+      <path d="M3.4 9.6a2.15 2.15 0 0 0 4.3 0 2.15 2.15 0 0 0 4.3 0 2.15 2.15 0 0 0 4.3 0 2.15 2.15 0 0 0 4.3 0Z" />
+    </svg>
+  )
+}
+
+/* — a taxi, seen from the front — */
+export function Taxi({ className }: P) {
+  return (
+    <svg className={className} {...box}>
+      <path d="M9.4 5.4V2.8h5.2v2.6M4.4 11l2-5.6h11.2l2 5.6M3.4 11h17.2v6.6H3.4zM5 17.6v2.8h2.6v-2.8M16.4 17.6v2.8H19v-2.8M6.8 14.3h1.6M15.6 14.3h1.6" />
+    </svg>
+  )
+}
+
+/* — a bed: somewhere to stay — */
+export function Bed({ className }: P) {
+  return (
+    <svg className={className} {...box}>
+      <path d="M3 4.6v15M3 16h18M21 19.6v-7.2H10.6V16M3 12.4h2.2" />
+      <circle cx="7.2" cy="10.6" r="1.8" />
+    </svg>
+  )
+}

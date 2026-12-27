@@ -6,7 +6,7 @@ import { useEffect } from 'react'
  * Progressive enhancement only — every effect here decorates markup that is
  * already readable without JS:
  *   · header turns solid once the hero is behind it
- *   · the mobile order bar slides in after the hero
+ *   · the phone order bar shows whenever no other order button is on screen
  *   · headings clip-reveal, real lists stagger, single blocks rise
  * The hero's own entrance is pure CSS (see globals.css) so it can never
  * ship blank if this never runs.
@@ -19,65 +19,32 @@ export default function SiteRuntime() {
     const hero = document.querySelector('.hero')
     const bar = document.querySelector('.cta-bar')
     const observers: IntersectionObserver[] = []
-    const cleanups: (() => void)[] = []
 
-    if (hero && 'IntersectionObserver' in window) {
-      if (header) {
-        const io = new IntersectionObserver(
-          ([e]) => header.classList.toggle('solid', !e.isIntersecting),
-          { rootMargin: '-70px 0px 0px 0px', threshold: 0 },
-        )
-        io.observe(hero)
-        observers.push(io)
-      }
-      if (bar) {
-        let pastHero = false
-        let atForm = false
-        let reading = false
-        const paintAll = () =>
-          bar.classList.toggle('show', pastHero && !atForm && !reading)
-
-        const io = new IntersectionObserver(
-          ([e]) => { pastHero = !e.isIntersecting; paintAll() },
-          { threshold: 0.15 },
-        )
-        io.observe(hero)
-        observers.push(io)
-
-        let lastY = window.scrollY
-        let tick = false
-        const onScroll = () => {
-          if (tick) return
-          tick = true
-          requestAnimationFrame(() => {
-            tick = false
-            const y = window.scrollY
-            if (Math.abs(y - lastY) > 8) {
-              reading = y > lastY
-              lastY = y
-              paintAll()
-            }
-          })
-        }
-        window.addEventListener('scroll', onScroll, { passive: true })
-        cleanups.push(() => window.removeEventListener('scroll', onScroll))
-
-        // once the contact section is on screen the bar is only in the way:
-        // it points at a form the visitor is already looking at, and it sits
-        // on top of the last field while they fill it in
-        const order = document.getElementById('order')
-        if (order) {
-          const io2 = new IntersectionObserver(
-            ([e]) => { atForm = e.isIntersecting; paintAll() },
-            { threshold: 0 },
-          )
-          io2.observe(order)
-          observers.push(io2)
-        }
-      }
+    if (hero && header && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        ([e]) => header.classList.toggle('solid', !e.isIntersecting),
+        { rootMargin: '-70px 0px 0px 0px', threshold: 0 },
+      )
+      io.observe(hero)
+      observers.push(io)
     } else {
       // no hero on this page: the header has nothing to be transparent over
       header?.classList.add('solid')
+    }
+
+    // The order bar steps aside while one of the page's own order buttons, or
+    // the order section itself, is on the screen. The rest of the time it stays.
+    if (bar && 'IntersectionObserver' in window) {
+      const own = document.querySelectorAll('.hero-cta,.menu-cta a[href*="wa.me"],.price-foot,.build-go,.sheet,.maker,#order')
+      const seen = new Set<Element>()
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)))
+        bar.classList.toggle('show', seen.size === 0)
+      })
+      own.forEach((el) => io.observe(el))
+      if (!own.length) bar.classList.add('show')
+      observers.push(io)
+    } else {
       bar?.classList.add('show')
     }
 
@@ -100,7 +67,7 @@ export default function SiteRuntime() {
     }
 
     const reveals = Array.from(
-      document.querySelectorAll('[data-rise],[data-clip],[data-stagger]'),
+      document.querySelectorAll('[data-rise],[data-clip],[data-stagger],[data-stamp],[data-draw]'),
     )
     let timer: ReturnType<typeof setTimeout> | undefined
     if ('IntersectionObserver' in window) {
@@ -124,7 +91,6 @@ export default function SiteRuntime() {
 
     return () => {
       observers.forEach((io) => io.disconnect())
-      cleanups.forEach((f) => f())
       if (timer) clearTimeout(timer)
       document.documentElement.classList.remove('js')
     }

@@ -52,12 +52,9 @@ ul,ol{list-style:none}
 section{scroll-margin-top:calc(var(--head) + 10px)}
 .wrap{max-width:1160px;margin-inline:auto;padding-inline:var(--gut)}
 
-/* the ring has to survive every ground it can land on: gold buttons and the
-   gold ticker get an ink ring, everything else the gold one. */
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.btn:focus-visible,.ticker :focus-visible,mark :focus-visible,
-.rate.best :focus-visible{outline-color:var(--ink)}
-.btn-ink:focus-visible,.btn-ghost:focus-visible{outline-color:var(--gold)}
+/* the ring has to survive every ground it can land on, so it is two rings:
+   gold for the dark sections, ink around it for the light ones. */
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;box-shadow:0 0 0 8px var(--ink)}
 
 /* language visibility */
 .en{display:none}
@@ -132,8 +129,11 @@ mark{color:var(--ink);padding-block:0;padding-inline:.22em;
 /* Transparent while the hero is behind it — the hero is pulled up under the
    header for exactly this — because the banner's colour changes underneath.
    Goes solid Ink Violet once the hero is gone, and on any page without one. */
-header{position:sticky;top:0;z-index:var(--z-head);background:transparent;
+/* Solid unless the page opens with the hero, so the white logo and number are
+   readable before any script runs. */
+header{position:sticky;top:0;z-index:var(--z-head);background:var(--ink);
   transition:background .3s var(--ease-quart)}
+body:has(.hero) header:not(.solid){background:var(--purple)}
 header.solid{background:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.16)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:18px;height:var(--head);
   max-width:1160px;margin-inline:auto;padding:0 var(--gut)}
@@ -230,6 +230,9 @@ body:not(.lang-en) .seg-en,body.lang-en .seg-ge{color:var(--on-dark-dim)}
 .hero-copy>*:nth-child(4){animation-delay:.25s}
 .hero-facts{animation-delay:.36s}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+/* the hero moves but never starts invisible: its text is what the page is judged on */
+@keyframes rise-hero{from{transform:translateY(18px)}to{transform:none}}
+.hero-copy>*{animation-name:rise-hero}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 
 /* ── ticker ───────────────────────────────────────────────────────────
@@ -384,7 +387,7 @@ body:not(.lang-en) .seg-en,body.lang-en .seg-ge{color:var(--on-dark-dim)}
 form{background:var(--paper);padding:clamp(26px,3.4vw,38px) clamp(22px,3vw,34px);
   display:flex;flex-direction:column;gap:16px;box-shadow:var(--shadow-hard-sm)}
 label{display:flex;flex-direction:column;gap:7px;font-size:13.5px;font-weight:800;color:var(--text)}
-input[type=text],input[type=tel]{padding:15px 16px;border:2px solid var(--line);
+input[type=text],input[type=tel]{padding:15px 16px;border:2px solid #8F80B8;
   font-size:16px;font-family:inherit;color:var(--ink);outline:none;
   transition:border-color .15s,box-shadow .15s}
 input::placeholder{color:var(--muted);opacity:1}
@@ -489,7 +492,6 @@ html.js [data-stagger].seen>*{animation:rise .65s var(--ease-quint) both;
   .cta-bar{display:flex}
   .wa-fab{display:none}
   .gal-btn{display:none}   /* on phones the swipe is the control */
-  body{padding-bottom:78px}
   /* the phone number is the point on mobile — the section links are not */
   .navhide{display:none}
   .navlinks{gap:14px}
@@ -738,7 +740,7 @@ html.js [data-stagger].seen>*{animation:rise .65s var(--ease-quint) both;
 .pick>div{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;min-width:0}
 .pick label{display:flex;flex-direction:row;align-items:center;
   justify-content:center;gap:7px;
-  padding:10px 8px;cursor:pointer;border:1px solid var(--line);min-width:0;
+  padding:10px 8px;min-height:48px;cursor:pointer;border:2px solid #8F80B8;min-width:0;
   font-size:13.5px;font-weight:700;color:var(--text);text-align:center;
   line-height:1.3;transition:border-color .15s,background .15s}
 .pick label span{min-width:0}
@@ -773,7 +775,7 @@ html.js [data-stagger].seen>*{animation:rise .65s var(--ease-quint) both;
 @media (max-width:900px){
   /* the sticky bar is fixed over the page; without this the footer's last
      line sits underneath it and can never be read */
-  body:has(.cta-bar.show){padding-bottom:78px}
+  body:has(.cta-bar.show){padding-bottom:0}
 
   /* six tall bordered cards in a column was a long, repetitive run */
   .uses li{padding:clamp(16px,4vw,22px)}
@@ -938,7 +940,6 @@ html.js [data-stagger].seen>*{animation:rise .65s var(--ease-quint) both;
 /* ── answer pages: /payment-card, /google-review-card, /social-card, /prices ── */
 .btn-line{background:transparent;color:var(--purple);box-shadow:inset 0 0 0 2px var(--purple)}
 .btn-line:hover{background:var(--purple);color:#fff}
-.btn-line:focus-visible{outline-color:var(--ink)}
 .qm-hero .mock{position:static;align-self:center}
 .price-shot{justify-self:center;width:min(100%,420px)}
 .price-list{padding-block:0 var(--sec)}
@@ -954,3 +955,6 @@ html.js [data-stagger].seen>*{animation:rise .65s var(--ease-quint) both;
 .price-table a:hover{text-decoration-color:var(--gold)}
 .price-date{margin-top:20px;font-size:14px;font-weight:600;color:var(--muted)}
 .which-sec{padding-block:var(--sec);border-top:1px solid var(--line)}
+
+@media (min-width:1001px) and (max-width:1060px){.navlinks{gap:16px}.navlinks a{white-space:nowrap}}
+@media (min-width:681px){h3{text-wrap:balance}}

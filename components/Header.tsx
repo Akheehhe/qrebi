@@ -1,35 +1,29 @@
-import { Logo, PHONE, PHONE_DISPLAY, T } from './shared'
 import LangToggle from './LangToggle'
 import { Phone } from './icons'
+import { Logo, PHONE, PHONE_DISPLAY, T, WhatsAppIcon } from './shared'
+import { hello } from '@/lib/contact'
+import { at, type Lang } from '@/lib/lang'
 
-export default function Header() {
+export default function Header({ lang }: { lang: Lang }) {
   return (
     <header id="top">
       <div className="nav">
-        <a href="/#top" className="logo" aria-label="QRebi.ge">
+        <a href={at(lang, '/')} className="logo" aria-label="QRebi.ge">
           <Logo />
         </a>
-        <nav className="navlinks">
-          <a className="navlink navhide" href="/#menu" data-spy="menu">
-            <T ge="მენიუ" en="Menu" />
-          </a>
-          <a className="navlink navhide" href="/#pay" data-spy="pay">
-            <T ge="გადარიცხვა" en="Transfers" />
-          </a>
-          <a className="navlink navhide" href="/#review" data-spy="review">
-            <T ge="შეფასება" en="Reviews" />
-          </a>
-          <a className="navlink navhide" href="/#social" data-spy="social">
-            <T ge="სოცქსელები" en="Social" />
-          </a>
+        <nav className="navlinks" aria-label={lang === 'en' ? 'Main' : 'მთავარი'}>
+          <a className="navlink navhide" href={at(lang, '/#cards')} data-spy="cards"><T ge="ბარათები" en="Cards" /></a>
+          <a className="navlink navhide" href={at(lang, '/#design')} data-spy="design"><T ge="ააწყვე შენი" en="Build yours" /></a>
+          <a className="navlink navhide" href={at(lang, '/qr-menu')} data-spy="menu"><T ge="ციფრული მენიუ" en="Digital menu" /></a>
+          <a className="navlink navprice" href={at(lang, '/prices')} data-spy="prices"><T ge="ფასები" en="Prices" /></a>
           <span className="navrule navhide" aria-hidden="true" />
-          <a className="navphone" href={`tel:${PHONE}`}>
+          <a className="navphone" href={`tel:${PHONE}`} aria-label={`${lang === 'en' ? 'Call' : 'დარეკე'} ${PHONE_DISPLAY}`}>
             <Phone />
-            {PHONE_DISPLAY}
+            <span>{PHONE_DISPLAY}</span>
           </a>
           <LangToggle />
-          <a className="btn navhide" href="/#order">
-            <T ge="კონსულტაცია" en="Consultation" />
+          <a className="btn navhide" href={hello(lang)} target="_blank" rel="noopener">
+            <WhatsAppIcon /><T ge="შეკვეთა" en="Order" />
           </a>
         </nav>
       </div>
