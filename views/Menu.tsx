@@ -7,7 +7,7 @@ import { T } from '@/components/T'
 import { wa } from '@/lib/contact'
 import { MENU_FAQ } from '@/lib/faq'
 import type { Lang } from '@/lib/lang'
-import { CARD_PRICES, PRICES as P, SERVICE_PRICES } from '@/lib/prices'
+import { CARD_PRICES, DELIVERY_EN, DELIVERY_GE, PRICES as P, SERVICE_PRICES } from '@/lib/prices'
 import { PRODUCTS } from '@/lib/products'
 import { menuJsonLd } from '@/lib/seo'
 
@@ -99,8 +99,8 @@ export default function Menu({ lang }: { lang: Lang }) {
             <h2 data-rise><T ge="რა ღირს რესტორნის ციფრული მენიუ" en="What a digital menu costs" /></h2>
             <Rates rows={rows} lang={lang} />
             <p className="price-note">
-              <T ge={`მაგალითი: 12 მაგიდას 12 ბარათი სჭირდება, ${cards}₾. მენიუს საიტი ცალკეა: ${P.menuSite}₾ ერთხელ და ${P.menuSiteMonthly}₾ თვეში. მიტანა ცალკე ემატება.`}
-                en={`Example: 12 tables need 12 cards, ${cards} GEL. The menu website is separate: ${P.menuSite} GEL once and ${P.menuSiteMonthly} GEL a month. Delivery is extra.`} />
+              <T ge={`მაგალითი: 12 მაგიდას 12 ბარათი სჭირდება, ${cards}₾. მენიუს საიტი ცალკეა: ${P.menuSite}₾ ერთხელ და ${P.menuSiteMonthly}₾ თვეში. ${DELIVERY_GE}.`}
+                en={`Example: 12 tables need 12 cards, ${cards} GEL. The menu website is separate: ${P.menuSite} GEL once and ${P.menuSiteMonthly} GEL a month. ${DELIVERY_EN}.`} />
             </p>
           </div>
         </section>

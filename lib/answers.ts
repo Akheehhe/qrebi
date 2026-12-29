@@ -1,5 +1,5 @@
 import type { Faq } from './faq'
-import { PRICES as P } from './prices'
+import { DELIVERY as D, DELIVERY_EN, DELIVERY_GE, PRICES as P } from './prices'
 
 /* Direct answers to the exact questions people type into Google or ask an AI
    assistant. One question, one complete answer that still makes sense when it
@@ -12,14 +12,14 @@ export const PAYMENT_FAQ: Faq[] = [
   {
     qGe: 'რა ღირს გადახდის NFC ბარათი?',
     qEn: 'How much does an NFC payment card cost in Georgia?',
-    aGe: `QRebi-ს გადახდის ბარათი ${P.payment}₾ ღირს. ერთხელ იხდი, თვიური გადასახადი და ვადა არ აქვს. მიტანა ცალკე ემატება.`,
-    aEn: `The QRebi payment card costs ${P.payment} GEL. You pay once: there is no monthly fee and no expiry. Delivery is added separately.`,
+    aGe: `QRebi-ს გადახდის ბარათი ${P.payment}₾ ღირს. ერთხელ იხდი, თვიური გადასახადი და ვადა არ აქვს. ${DELIVERY_GE}.`,
+    aEn: `The QRebi payment card costs ${P.payment} GEL. You pay once: there is no monthly fee and no expiry. ${DELIVERY_EN}.`,
   },
   {
     qGe: 'როგორ იხდის კლიენტი ბარათით?',
     qEn: 'How does a customer pay with the card?',
-    aGe: 'კლიენტი ტელეფონს ბარათს ადებს ან QR კოდს ასკანირებს და შენი ბანკის გადახდის გვერდი იხსნება. თანხა პირდაპირ შენს ანგარიშზე ირიცხება. აპლიკაცია არ სჭირდება.',
-    aEn: 'The customer holds their phone to the card or scans the QR code and your bank\'s payment page opens. The money goes straight to your account. There is no app to download.',
+    aGe: 'კლიენტი ტელეფონს ბარათს ადებს ან QR კოდს ასკანირებს და შენი ბანკის გადახდის გვერდი იხსნება. კლიენტი თანხას წერს, ადასტურებს და ფული პირდაპირ შენს ანგარიშზე ირიცხება. ახალი აპლიკაციის ჩამოტვირთვა არ სჭირდება.',
+    aEn: 'The customer holds their phone to the card or scans the QR code and your bank\'s payment page opens. They type the amount and confirm, and the money goes straight to your account. There is no new app to download.',
   },
   {
     qGe: 'რა საკომისიო აქვს TBC-ის გადახდის ბარათს?',
@@ -30,8 +30,8 @@ export const PAYMENT_FAQ: Faq[] = [
   {
     qGe: 'რა საკომისიო აქვს საქართველოს ბანკის გადახდის ბარათს?',
     qEn: 'What is the fee on the Bank of Georgia payment card?',
-    aGe: 'საქართველოს ბანკის ბარათზე საკომისიო 1₾-ია თითო გადახდაზე.',
-    aEn: 'The fee on the Bank of Georgia card is 1 GEL per payment.',
+    aGe: '1₾ თითო გადახდაზე. ეს ბანკის ფიქსირებული საკომისიოა და მას კლიენტი იხდის, შენ არა.',
+    aEn: '1 GEL per payment. It is the bank\'s fixed fee, and the customer who pays you covers it, not you.',
   },
   {
     qGe: 'შპს-ის ანგარიშზე მუშაობს გადახდის ბარათი?',
@@ -48,14 +48,38 @@ export const PAYMENT_FAQ: Faq[] = [
   {
     qGe: 'რით განსხვავდება გადახდის ბარათი პოს ტერმინალისგან?',
     qEn: 'How is the payment card different from a POS terminal?',
-    aGe: 'პოს ტერმინალს, ტარიფის მიხედვით, აქვს პროცენტი თითო გადახდაზე, თვიური მინიმუმი ან თვიური გადასახადი. გადახდის ბარათს თვიური გადასახადი არ აქვს: TBC-ზე საკომისიო 0₾-ია, საქართველოს ბანკზე 1₾ თითო გადახდაზე. TBC-ზე სხვა ბანკის, უცხოური ან Amex ბარათის პირობა ბანკთან დააზუსტე. სამაგიეროდ ტერმინალზე პლასტიკური ბარათითაც იხდიან, ჩვენს ბარათზე კი მხოლოდ ტელეფონით.',
-    aEn: 'Depending on the tariff, a POS terminal has a percentage on each payment, a monthly minimum or a monthly fee. The payment card has no monthly fee: 0 GEL per payment with TBC and 1 GEL with Bank of Georgia. With TBC, check the terms for another bank\'s card, a foreign card or Amex with the bank. On the other hand, a terminal also takes plastic cards, while our card works only with a phone.',
+    aGe: 'პოს ტერმინალს, ტარიფის მიხედვით, აქვს პროცენტი თითო გადახდაზე, თვიური მინიმუმი ან თვიური გადასახადი. გადახდის ბარათს თვიური გადასახადი არ აქვს: TBC-ზე საკომისიო 0₾-ია, საქართველოს ბანკზე კი კლიენტს ყოველ გადახდაზე 1₾ ემატება. TBC-ზე სხვა ბანკის, უცხოური ან Amex ბარათის პირობა ბანკთან დააზუსტე. სამაგიეროდ ტერმინალზე პლასტიკური ბარათითაც იხდიან, ჩვენს ბარათზე კი მხოლოდ ტელეფონით.',
+    aEn: 'Depending on the tariff, a POS terminal has a percentage on each payment, a monthly minimum or a monthly fee. The payment card has no monthly fee: payments are 0 GEL with TBC, and with Bank of Georgia the customer pays 1 GEL each time. With TBC, check the terms for another bank\'s card, a foreign card or Amex with the bank. On the other hand, a terminal also takes plastic cards, while our card works only with a phone.',
   },
   {
     qGe: 'ბანკის QR კოდი უფასოა. ბარათი რატომ მინდა?',
     qEn: 'My bank gives me a free QR code. Why would I need the card?',
     aGe: 'თუ ქაღალდზე ამობეჭდილი QR კოდი გაწყობს, ბარათი არ გჭირდება. ჩვენ იმავე ბმულს ორგმინის ბარათზე ვდებთ, NFC ჩიპით და შენი ლოგოთი: კლიენტი კამერას აღარ ხსნის, ტელეფონს ადებს და გადახდის გვერდი იხსნება.',
     aEn: 'If a QR code printed on paper is enough for you, you do not need the card. We put the same link on a plexiglass card with an NFC chip and your logo: the customer does not open the camera, they tap and the payment page opens.',
+  },
+  {
+    qGe: 'პლასტიკური ბარათით გადახდა შეიძლება?',
+    qEn: 'Can customers pay with a plastic card?',
+    aGe: 'არა, კლიენტი ტელეფონით იხდის. პლასტიკურ ბარათს ჩვენი ბარათი ვერ კითხულობს. თუ შენი კლიენტები ხშირად პლასტიკური ბარათით იხდიან, პოს ტერმინალი აიღე.',
+    aEn: 'No, customers pay with their phone. Our card cannot read a plastic card. If your customers often pay with plastic, get a POS terminal.',
+  },
+  {
+    qGe: 'უცხოელი კლიენტი გადაიხდის?',
+    qEn: 'Can foreign customers pay?',
+    aGe: 'TBC-ის გვერდზე Apple Pay-ითაც იხდიან, მაგრამ უცხოური და Amex ბარათების პირობები TBC ბანკთან უნდა დააზუსტო. თუ შენი კლიენტების უმეტესობა უცხოელია, პოს ტერმინალი უფრო საიმედოა.',
+    aEn: 'The TBC page also takes Apple Pay, but check the terms for foreign and Amex cards with TBC first. If most of your customers are foreign, a POS terminal is the safer choice.',
+  },
+  {
+    qGe: 'TBC-ც მაქვს და საქართველოს ბანკიც. რა დამიჯდება?',
+    qEn: 'I use both TBC and Bank of Georgia. What will it cost?',
+    aGe: `ორი ბარათი, ჯამში ${2 * P.payment}₾. თითო ბანკს თავისი ბარათი აქვს და თითო ბარათი ${P.payment}₾ ღირს.`,
+    aEn: `Two cards, ${2 * P.payment} GEL together. Each bank has its own card and each card costs ${P.payment} GEL.`,
+  },
+  {
+    qGe: 'ინტერნეტი სჭირდება?',
+    qEn: 'Does it need the internet?',
+    aGe: 'კლიენტის ტელეფონს სჭირდება, რადგან ბანკის გვერდი ინტერნეტით იხსნება. თვითონ ბარათს არც ინტერნეტი სჭირდება და არც დატენვა.',
+    aEn: 'The customer\'s phone does, because the bank page opens online. The card itself needs no internet and no charging.',
   },
   {
     qGe: 'QR კოდით გადახდაც შეიძლება?',
@@ -66,8 +90,14 @@ export const PAYMENT_FAQ: Faq[] = [
   {
     qGe: 'რა გჭირდებათ, რომ გადახდის ბარათი დამიმზადოთ?',
     qEn: 'What do you need to make my payment card?',
-    aGe: 'შენი ბანკის გადახდის ბმული, ლოგო, მისამართი და ტელეფონის ნომერი. თუ არ იცი, სად არის ბანკის ბმული, მოგვწერე და დაგეხმარებით.',
-    aEn: 'Your bank payment link, your logo, an address and a phone number. If you don\'t know where to find the bank link, message us and we will help.',
+    aGe: 'შენი ბანკის გადახდის ბმული, ლოგო, მისამართი და ტელეფონის ნომერი. ლოგო თუ არ გაქვს, ბარათზე შენს სახელს დავწერთ.',
+    aEn: 'Your bank payment link, your logo, an address and a phone number. If you have no logo, we put your name on the card.',
+  },
+  {
+    qGe: 'სად ვიპოვო ბანკის გადახდის ბმული?',
+    qEn: 'Where do I find my bank payment link?',
+    aGe: 'TBC-ის მობაილბანკში გახსენი ანგარიში, დააჭირე „გაზიარებას“ და აირჩიე „ბმულით გაზიარება“. საქართველოს ბანკის აპში გახსენი „გადარიცხვა“, მერე „თანხის მოთხოვნა“ და „თანხის ბმულით მოთხოვნა“. თუ ვერ იპოვე, მოგვწერე და დაგეხმარებით.',
+    aEn: 'In the TBC app, open your account, tap Share and choose to share it by link. In the Bank of Georgia app, open Transfer, then Request money, then Request by link. If you cannot find it, message us and we will help.',
   },
 ]
 
@@ -172,8 +202,8 @@ export const WHICH_CARD: Faq[] = [
   {
     qGe: 'ტაქსისტი ან კურიერი ვარ. როგორ მივიღო უნაღდო გადახდა პოს ტერმინალის გარეშე?',
     qEn: 'I drive a taxi or deliver. How can I take cashless payment without a POS terminal?',
-    aGe: `გადახდის ბარათით, ${P.payment}₾. კლიენტი ტელეფონს ადებს და თანხა პირდაპირ შენს ანგარიშზე ირიცხება. TBC-ზე საკომისიო 0₾-ია, საქართველოს ბანკზე 1₾ თითო გადახდაზე, ამიტომ პატარა თანხებისთვის TBC აირჩიე: 10₾-იან გადახდაზე 1₾ უკვე 10%-ია. თუ კლიენტი სხვა ბანკის, უცხოური ან Amex ბარათით იხდის, საკომისიო TBC ბანკთან დააზუსტე.`,
-    aEn: `With a payment card, ${P.payment} GEL. The customer taps their phone and the money goes straight to your account. The fee is 0 GEL with TBC and 1 GEL per payment with Bank of Georgia, so choose TBC for small amounts: on a 10 GEL payment, 1 GEL is already 10%. If a customer pays with another bank's card, a foreign card or Amex, check the fee with TBC.`,
+    aGe: `გადახდის ბარათით, ${P.payment}₾. კლიენტი ტელეფონს ადებს და თანხა პირდაპირ შენს ანგარიშზე ირიცხება. TBC-ზე საკომისიო 0₾-ია. საქართველოს ბანკზე კლიენტს ყოველ გადახდაზე 1₾ ემატება, ამიტომ პატარა თანხებისთვის TBC აირჩიე: 10₾-იან მგზავრობაში 1₾ უკვე 10%-ია. თუ კლიენტი სხვა ბანკის, უცხოური ან Amex ბარათით იხდის, საკომისიო TBC ბანკთან დააზუსტე.`,
+    aEn: `With a payment card, ${P.payment} GEL. The customer taps their phone and the money goes straight to your account. The fee is 0 GEL with TBC. With Bank of Georgia the customer pays 1 GEL extra each time, so choose TBC for small amounts: on a 10 GEL ride, 1 GEL is already 10%. If a customer pays with another bank's card, a foreign card or Amex, check the fee with TBC.`,
   },
   {
     qGe: 'აპარტამენტს ან კოტეჯს ვაქირავებ. სტუმრისთვის რა გამოვიყენო?',
@@ -203,10 +233,10 @@ export const PRICES_FAQ: Faq[] = [
     aEn: 'In cash to the courier or by bank transfer. You choose.',
   },
   {
-    qGe: 'მიტანა ფასში შედის?',
-    qEn: 'Is delivery included in the price?',
-    aGe: 'არა, მიტანა ცალკე ემატება. ვაგზავნით მთელ საქართველოში და ზუსტ თანხას შეკვეთისას გეტყვით.',
-    aEn: 'No, delivery is added separately. We ship across Georgia and tell you the exact amount when you order.',
+    qGe: 'რა ღირს მიტანა?',
+    qEn: 'How much is delivery?',
+    aGe: `თბილისში ${D.tbilisi}₾, რეგიონში ${D.regions}₾, მთელ შეკვეთაზე. ვაგზავნით მთელ საქართველოში. ბარათის ფასში მიტანა არ შედის.`,
+    aEn: `${D.tbilisi} GEL in Tbilisi and ${D.regions} GEL elsewhere in Georgia, for the whole order. We deliver across the country. The card price does not include delivery.`,
   },
   {
     qGe: 'როგორ შევუკვეთო?',

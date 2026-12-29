@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { alternates, at, type Lang } from './lang'
-import { PRICES as P } from './prices'
+import { DELIVERY as D, PRICES as P } from './prices'
 
 /* Every page meant to be found, listed once: its address, its name in the menu,
    its title and description for search engines, and its share picture. The
@@ -23,14 +23,14 @@ export type PageInfo = {
 
 export const PAGES: PageInfo[] = [
   {
-    key: 'home', path: '/', ge: 'მთავარი', en: 'Home', updated: '2026-12-27',
+    key: 'home', path: '/', ge: 'მთავარი', en: 'Home', updated: '2026-12-30',
     titleGe: `NFC ბარათები და QR მენიუ ბიზნესისთვის, ${P.reviewPlain}₾-დან | QRebi`,
     titleEn: 'NFC Cards and QR Menus for Business in Georgia | QRebi',
     descGe: 'კლიენტი ტელეფონს ბარათს ადებს და იხსნება მენიუ, გადახდა, Google შეფასება ან Instagram. შენი ლოგოთი, მიტანა მთელ საქართველოში.',
     descEn: `Customers tap a phone on the card and your menu, payment page, Google review or Instagram opens. From ${P.reviewPlain} GEL, delivery across Georgia.`,
   },
   {
-    key: 'payment', path: '/payment-card', ge: 'გადახდის ბარათი', en: 'Payment card', updated: '2026-12-27',
+    key: 'payment', path: '/payment-card', ge: 'გადახდის ბარათი', en: 'Payment card', updated: '2026-12-30',
     titleGe: `NFC გადახდის ბარათი პოს ტერმინალის გარეშე, ${P.payment}₾ | QRebi`,
     titleEn: 'NFC Payment Card in Georgia, No POS Terminal | QRebi',
     descGe: `კლიენტი ტელეფონს ადებს ან QR კოდს ასკანირებს და თანხა შენს TBC ან საქართველოს ბანკის ანგარიშზე ირიცხება. ${P.payment}₾, ერთხელ.`,
@@ -51,21 +51,21 @@ export const PAGES: PageInfo[] = [
     descEn: `Customers tap a phone, your profile opens and they follow you on the spot. With your logo, ${P.social} GEL, paid once. Delivery across Georgia.`,
   },
   {
-    key: 'menu', path: '/qr-menu', ge: 'ციფრული მენიუ', en: 'Digital menu', updated: '2026-12-27',
+    key: 'menu', path: '/qr-menu', ge: 'ციფრული მენიუ', en: 'Digital menu', updated: '2026-12-30',
     titleGe: `QR მენიუ რესტორნისთვის, ${P.menuSite}₾ + ${P.menuSiteMonthly}₾ თვეში | QRebi`,
     titleEn: 'QR Menu for Restaurants in Georgia, 18+ Languages | QRebi',
     descGe: `ელექტრონული მენიუ 18+ ენაზე, ფოტოებით: ${P.menuSite}₾ ერთხელ და ${P.menuSiteMonthly}₾ თვეში. ვაწყობთ შენი მენიუს ფოტოდან, სტუმარი QR კოდით ხსნის.`,
     descEn: `A digital menu in 18+ languages with photos. Guests tap or scan, we build it: ${P.menuSite} GEL once and ${P.menuSiteMonthly} GEL a month.`,
   },
   {
-    key: 'prices', path: '/prices', ge: 'ფასები', en: 'Prices', updated: '2026-12-27',
+    key: 'prices', path: '/prices', ge: 'ფასები', en: 'Prices', updated: '2026-12-30',
     titleGe: `NFC ბარათის ფასი ${P.reviewPlain}₾-დან, ერთჯერადად | QRebi`,
     titleEn: `NFC Card Prices in Georgia, from ${P.reviewPlain} GEL | QRebi`,
-    descGe: `Google შეფასების ბარათი ${P.reviewPlain}₾-დან, ლოგოთი ${P.customDesign}₾, გადახდის ბარათი ${P.payment}₾, QR მენიუს საიტი ${P.menuSite}₾ და ${P.menuSiteMonthly}₾ თვეში. მიტანა ცალკე.`,
+    descGe: `Google შეფასების ბარათი ${P.reviewPlain}₾-დან, ლოგოთი ${P.customDesign}₾, გადახდის ბარათი ${P.payment}₾, QR მენიუს საიტი ${P.menuSite}₾ და ${P.menuSiteMonthly}₾ თვეში. მიტანა ${D.tbilisi}₾-დან.`,
     descEn: `Google review card from ${P.reviewPlain} GEL, with your logo ${P.customDesign}, payment card ${P.payment}, QR menu website ${P.menuSite} GEL and ${P.menuSiteMonthly} GEL a month.`,
   },
   {
-    key: 'pos', path: '/pos-terminal', ge: 'პოს ტერმინალი', en: 'POS terminals', updated: '2026-12-27',
+    key: 'pos', path: '/pos-terminal', ge: 'პოს ტერმინალი', en: 'POS terminals', updated: '2026-12-30',
     titleGe: 'პოს ტერმინალი: ფასი, საკომისიო და ალტერნატივა | QRebi',
     titleEn: 'POS Terminal in Georgia: Fees and the Alternative | QRebi',
     descGe: `რა ღირს პოს ტერმინალი თიბისისა და საქართველოს ბანკში, რა საკომისიო აქვს და როდის გეყოფა ${P.payment}₾-იანი გადახდის ბარათი.`,

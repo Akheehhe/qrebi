@@ -3,7 +3,7 @@ import { PAYMENT_FAQ, PRICES_FAQ, REVIEW_FAQ, SOCIAL_FAQ, WHICH_CARD } from '@/l
 import { BANKS_CHECKED, MAPS_FAQ, MAPS_GUIDE, POS_FAQ, POS_ROWS, QR_FAQ } from '@/lib/guides'
 import { at } from '@/lib/lang'
 import { PAGES } from '@/lib/pages'
-import { CARD_PRICES, PRICES_CHECKED, SERVICE_PRICES } from '@/lib/prices'
+import { CARD_PRICES, DELIVERY as D, PRICES_CHECKED, SERVICE_PRICES } from '@/lib/prices'
 import { SITE } from '@/lib/seo'
 
 /* The whole site as plain text for AI assistants: no pictures, no layout, only
@@ -41,7 +41,8 @@ function text(lang: 'ge' | 'en') {
   ])
   return [
     ge ? `## ფასები (ლარი, შემოწმდა ${PRICES_CHECKED})` : `## Prices (Georgian lari, checked ${PRICES_CHECKED})`, '',
-    ...rows, '',
+    ...rows,
+    ge ? `- მიტანა მთელ შეკვეთაზე: თბილისში ${D.tbilisi}₾, რეგიონში ${D.regions}₾` : `- Delivery, per order: ${D.tbilisi} GEL in Tbilisi, ${D.regions} GEL elsewhere in Georgia`, '',
     ge ? `## პოს ტერმინალი თუ გადახდის ბარათი (ბანკების პირობები შემოწმდა ${BANKS_CHECKED})` : `## POS terminal or payment card (bank terms checked ${BANKS_CHECKED})`, '',
     ...pos, '',
     ge ? '## ბიზნესის დამატება Google Maps-ზე' : '## Adding a business to Google Maps', '',

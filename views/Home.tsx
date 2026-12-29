@@ -12,7 +12,7 @@ import {
 import { hello, wa } from '@/lib/contact'
 import { FAQ } from '@/lib/faq'
 import { at, type Lang } from '@/lib/lang'
-import { CARD_PRICES, PRICES as P, SERVICE_PRICES } from '@/lib/prices'
+import { CARD_PRICES, DELIVERY, DELIVERY_EN, DELIVERY_GE, PRICES as P, SERVICE_PRICES } from '@/lib/prices'
 import { PRODUCTS, orderText, priceEn, priceGe } from '@/lib/products'
 import { faqJsonLd, productListJsonLd } from '@/lib/seo'
 
@@ -23,7 +23,7 @@ const TICKER = [
   { ge: 'ბარათს თვიური გადასახადი არ აქვს', en: 'No monthly fee on cards' },
   { ge: 'აპლიკაცია არ სჭირდება', en: 'No app needed' },
   { ge: 'მზადდება საქართველოში', en: 'Made in Georgia' },
-  { ge: 'მიტანა მთელ საქართველოში', en: 'Delivery across Georgia' },
+  { ge: DELIVERY_GE, en: `Delivery from ${DELIVERY.tbilisi} GEL, all over Georgia` },
 ]
 
 const MENU_POINTS = [
@@ -277,8 +277,8 @@ export default function Home({ lang }: { lang: Lang }) {
               </li>
             ))}
           </ul>
-          <p className="note-dim"><T ge={`ჯამი ერთჯერადია, მიტანა ცალკე ემატება. რესტორნის ჯამში მენიუს საიტი არ შედის: ${P.menuSite}₾ და ${P.menuSiteMonthly}₾ თვეში.`}
-            en={`Totals are one-time, delivery is extra. The restaurant total does not include the menu website: ${P.menuSite} GEL and ${P.menuSiteMonthly} GEL a month.`} /></p>
+          <p className="note-dim"><T ge={`ჯამი ერთჯერადია. ${DELIVERY_GE}. რესტორნის ჯამში მენიუს საიტი არ შედის: ${P.menuSite}₾ და ${P.menuSiteMonthly}₾ თვეში.`}
+            en={`Totals are one-time. ${DELIVERY_EN}. The restaurant total does not include the menu website: ${P.menuSite} GEL and ${P.menuSiteMonthly} GEL a month.`} /></p>
         </div>
       </section>
 
@@ -294,7 +294,7 @@ export default function Home({ lang }: { lang: Lang }) {
           <div className="price-foot">
             <a className="btn btn-gold" href={order} target="_blank" rel="noopener"><WhatsAppIcon /><T ge="შეუკვეთე WhatsApp-ზე" en="Order on WhatsApp" /></a>
             <a className="btn btn-ghost" href={at(lang, '/prices')}><T ge="დაითვალე შენი შეკვეთა" en="Add up your order" /></a>
-            <p className="price-note"><Truck /><T ge="ბარათს ერთხელ ყიდულობ. მიტანა მთელ საქართველოში, ფასი ცალკე ემატება." en="You buy the card once. We deliver across Georgia, charged separately." /></p>
+            <p className="price-note"><Truck /><T ge={`ბარათს ერთხელ ყიდულობ. ${DELIVERY_GE}.`} en={`You buy the card once. ${DELIVERY_EN}.`} /></p>
           </div>
         </div>
       </section>

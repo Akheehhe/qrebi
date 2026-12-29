@@ -4,7 +4,7 @@ import { T } from '@/components/T'
 import { PRICES_FAQ, WHICH_CARD } from '@/lib/answers'
 import { hello } from '@/lib/contact'
 import type { Lang } from '@/lib/lang'
-import { PRICES as P, PRICES_CHECKED } from '@/lib/prices'
+import { DELIVERY_EN, DELIVERY_GE, PRICES as P, PRICES_CHECKED } from '@/lib/prices'
 import { PRODUCTS } from '@/lib/products'
 
 export default function Prices({ lang }: { lang: Lang }) {
@@ -18,8 +18,8 @@ export default function Prices({ lang }: { lang: Lang }) {
         en: <>What an NFC card costs: <mark>from {P.reviewPlain} GEL.</mark></>,
       }}
       lede={{
-        ge: 'ბარათს ერთხელ ყიდულობ, თვიური გადასახადი და ვადა არ აქვს. ყველა ბარათში NFC ჩიპია და QR კოდიც აქვს. მიტანა მთელ საქართველოში.',
-        en: 'You buy the card once, with no monthly fee and no expiry. Every card has an NFC chip and a QR code. We deliver across Georgia.',
+        ge: `ბარათს ერთხელ ყიდულობ, თვიური გადასახადი და ვადა არ აქვს. ყველა ბარათში NFC ჩიპია და QR კოდიც აქვს. ${DELIVERY_GE}.`,
+        en: `You buy the card once, with no monthly fee and no expiry. Every card has an NFC chip and a QR code. ${DELIVERY_EN}.`,
       }}
       price={{ ge: `${P.reviewPlain}₾-დან`, en: `from ${P.reviewPlain}\u00a0GEL` }}
       priceNote={{ ge: `შენი ლოგოთი ${P.customDesign}₾, გადახდის ბარათი ${P.payment}₾`, en: `With your logo ${P.customDesign} GEL, payment card ${P.payment} GEL` }}
@@ -35,7 +35,7 @@ export default function Prices({ lang }: { lang: Lang }) {
           <h2 data-rise><T ge={<>დაითვალე <mark>შენი შეკვეთა.</mark></>} en={<>Add up <mark>your order.</mark></>} /></h2>
           <PriceSheet />
           <p className="price-note">
-            <T ge="ფასები ლარშია, მიტანა ცალკე ემატება. ბოლოს შემოწმდა " en="Prices are in Georgian lari, delivery is extra. Last checked " />
+            <T ge="ფასები ლარშია. ბოლოს შემოწმდა " en="Prices are in Georgian lari. Last checked " />
             <time dateTime={PRICES_CHECKED}>{PRICES_CHECKED.split('-').reverse().join('.')}</time>
           </p>
         </div>

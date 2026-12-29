@@ -7,9 +7,16 @@ import { PAYMENT_FAQ } from '@/lib/answers'
 import { wa } from '@/lib/contact'
 import { at, type Lang } from '@/lib/lang'
 import { page } from '@/lib/pages'
-import { PRICES as P } from '@/lib/prices'
 import { PRODUCTS, orderText, priceEn, priceGe } from '@/lib/products'
 import { productJsonLd } from '@/lib/seo'
+
+/* What the customer sees, in order. Filmed on a real TBC card. */
+const FLOW = [
+  { ge: 'ტელეფონს ბარათს ადებს', en: 'They tap the card', pGe: 'ან ბარათზე დაბეჭდილ QR კოდს კამერით ასკანირებს.', pEn: 'Or scan the QR code printed on it with the camera.' },
+  { ge: 'შენი ბანკის გვერდი იხსნება', en: 'Your bank page opens', pGe: 'მიმღები უკვე შენ ხარ. ანგარიშის ნომრის კარნახი არ გჭირდება.', pEn: 'You are already set as the recipient, so nobody dictates an account number.' },
+  { ge: 'თანხას წერს', en: 'They type the amount', pGe: 'მერე ირჩევს, საიდან გადაიხადოს. TBC-ის გვერდზე Apple Pay და სხვა ბანკებიცაა.', pEn: 'Then they choose how to pay. The TBC page also offers Apple Pay and other banks.' },
+  { ge: 'ფული შენს ანგარიშზეა', en: 'The money is in your account', pGe: 'თანხა პირდაპირ შენთან ირიცხება. QRebi გადახდაში არ მონაწილეობს.', pEn: 'It goes straight to you. QRebi takes no part in the payment.' },
+]
 
 export default function Payment({ lang }: { lang: Lang }) {
   const p = PRODUCTS.find((x) => x.key === 'pay')!
@@ -39,13 +46,27 @@ export default function Payment({ lang }: { lang: Lang }) {
         faqTitle={{ ge: 'ხშირი კითხვები გადახდის ბარათზე', en: 'Payment card questions' }}
         faq={PAYMENT_FAQ}
       >
+        <section className="flow-sec">
+          <div className="wrap">
+            <h2 data-rise><T ge={<>როგორ იხდის <mark>კლიენტი.</mark></>} en={<>How your <mark>customer pays.</mark></>} /></h2>
+            <ol className="flow" data-stagger>
+              {FLOW.map((f, i) => (
+                <li key={f.en} style={{ '--i': i } as React.CSSProperties}>
+                  <span aria-hidden="true">{i + 1}</span>
+                  <h3><T ge={f.ge} en={f.en} /></h3>
+                  <p><T ge={f.pGe} en={f.pEn} /></p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
         <section className="pay-sec tint">
           <div className="wrap pay-grid">
             <div>
               <h2 data-rise><T ge={<>რომელი ბანკის <mark>ბარათი ავიღო?</mark></>} en={<>Which bank&apos;s <mark>card do I need?</mark></>} /></h2>
               <p className="sec-lede" data-rise>
-                <T ge={`იმ ბანკის, სადაც ანგარიში გაქვს. თუ ორივეში გაქვს და პატარა თანხებს იღებ, TBC აირჩიე: 10₾-იან გადახდაზე საქართველოს ბანკის 1₾ უკვე 10%-ია.`}
-                  en="The one where you have an account. If you have both and take small amounts, choose TBC: on a 10 GEL payment, the 1 GEL Bank of Georgia fee is already 10%." />
+                <T ge="იმ ბანკის, სადაც ანგარიში გაქვს. თუ ორივეში გაქვს და პატარა თანხებს იღებ, TBC აირჩიე: საქართველოს ბანკზე კლიენტს ყოველ გადახდაზე 1₾ ემატება, 10₾-ზე ეს უკვე 10%-ია."
+                  en="The one where you have an account. If you have both and take small amounts, choose TBC: with Bank of Georgia your customer pays 1 GEL extra each time, which is already 10% of a 10 GEL payment." />
               </p>
               <p className="sec-lede" data-rise>
                 <T ge={<>ტერმინალთან შედარება, ბანკების ტარიფებით: <a className="link" href={at(lang, '/pos-terminal')}>პოს ტერმინალი თუ ბარათი?</a></>}

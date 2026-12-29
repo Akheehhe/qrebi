@@ -16,7 +16,12 @@ export const PRICES = {
 } as const
 
 /** Shown on the pages and in /llms.txt. Update it together with a price. */
-export const PRICES_CHECKED = '2026-12-27'
+export const PRICES_CHECKED = '2026-12-30'
+
+/** Delivery, for the whole order. One sentence, so every page says the same. */
+export const DELIVERY = { tbilisi: 8, regions: 15 } as const
+export const DELIVERY_GE = `მიტანა თბილისში ${DELIVERY.tbilisi}₾, რეგიონში ${DELIVERY.regions}₾`
+export const DELIVERY_EN = `Delivery is ${DELIVERY.tbilisi} GEL in Tbilisi and ${DELIVERY.regions} GEL elsewhere in Georgia`
 
 export type PriceRow = { ge: string; en: string; n: number; monthly?: number; amtGe: string; amtEn: string; href?: string }
 

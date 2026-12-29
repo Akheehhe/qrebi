@@ -1,4 +1,4 @@
-import { PRICES as P } from './prices'
+import { DELIVERY as D, DELIVERY_EN, DELIVERY_GE, PRICES as P } from './prices'
 
 /* Questions people ask before they order, shared by the pages (where they are
    shown), the structured data (where they are repeated for search engines) and
@@ -40,8 +40,8 @@ export const FAQ: Faq[] = [
   {
     qGe: 'ბარათზე ჩემი ლოგო იქნება?',
     qEn: 'Will the card carry my logo?',
-    aGe: `დიახ. Google შეფასების ბარათი სტანდარტული დიზაინით ${P.reviewPlain}₾ ღირს, შენი ლოგოთი და ფერებით ${P.customDesign}₾. დიზაინს დაბეჭდვამდე გაჩვენებთ.`,
-    aEn: `Yes. A Google review card is ${P.reviewPlain} GEL with the standard design and ${P.customDesign} GEL with your logo and colours. We show you the design before printing.`,
+    aGe: `დიახ. Google შეფასების ბარათი სტანდარტული დიზაინით ${P.reviewPlain}₾ ღირს, შენი ლოგოთი და ფერებით ${P.customDesign}₾. ლოგო თუ არ გაქვს, ბიზნესის სახელს დავწერთ. დიზაინს დაბეჭდვამდე გაჩვენებთ.`,
+    aEn: `Yes. A Google review card is ${P.reviewPlain} GEL with the standard design and ${P.customDesign} GEL with your logo and colours. If you have no logo, we use your business name. We show you the design before printing.`,
   },
   {
     qGe: 'ბმული რომ შემეცვალოს, ახალი ბარათი დამჭირდება?',
@@ -52,8 +52,8 @@ export const FAQ: Faq[] = [
   {
     qGe: 'თბილისის გარეთ აგზავნით?',
     qEn: 'Do you deliver outside Tbilisi?',
-    aGe: 'დიახ, მთელ საქართველოში ვაგზავნით. მიტანა ცალკე ემატება და ზუსტ თანხას შეკვეთისას გეტყვით.',
-    aEn: 'Yes, we deliver across Georgia. Delivery is extra, and we tell you the exact amount when you order.',
+    aGe: `დიახ, მთელ საქართველოში. ${DELIVERY_GE}.`,
+    aEn: `Yes, across Georgia. ${DELIVERY_EN}.`,
   },
   {
     qGe: 'როგორ გადავიხადო?',
@@ -105,8 +105,8 @@ export const MENU_FAQ: Faq[] = [
   {
     qGe: 'რა დამიჯდება მენიუ 12-მაგიდიან რესტორანში?',
     qEn: 'What does it cost for a restaurant with 12 tables?',
-    aGe: `მაგიდის 12 ბარათი ${12 * P.menuCard}₾ და მენიუს საიტი ${P.menuSite}₾: ერთჯერადად ${12 * P.menuCard + P.menuSite}₾, შემდეგ ${P.menuSiteMonthly}₾ თვეში. მიტანა ცალკე ემატება.`,
-    aEn: `12 table cards for ${12 * P.menuCard} GEL and the menu website for ${P.menuSite} GEL: ${12 * P.menuCard + P.menuSite} GEL once, then ${P.menuSiteMonthly} GEL a month. Delivery is extra.`,
+    aGe: `მაგიდის 12 ბარათი ${12 * P.menuCard}₾ და მენიუს საიტი ${P.menuSite}₾: ერთჯერადად ${12 * P.menuCard + P.menuSite}₾, შემდეგ ${P.menuSiteMonthly}₾ თვეში. ბარათების მიტანა თბილისში ${D.tbilisi}₾, რეგიონში ${D.regions}₾.`,
+    aEn: `12 table cards for ${12 * P.menuCard} GEL and the menu website for ${P.menuSite} GEL: ${12 * P.menuCard + P.menuSite} GEL once, then ${P.menuSiteMonthly} GEL a month. ${DELIVERY_EN}.`,
   },
   {
     qGe: 'ელექტრონული მენიუ სჯობს თუ დაბეჭდილი?',

@@ -4,7 +4,7 @@ import { PRICES as P } from './prices'
 /* Questions for the three guide pages. Bank figures were read on the banks'
    own pages on BANKS_CHECKED, Google's steps on its help pages the same day.
    Check them again before changing the date. */
-export const BANKS_CHECKED = '2026-12-27'
+export const BANKS_CHECKED = '2026-12-30'
 export const TBC_POS = 'https://tbcbank.ge/ka/business/payment-systems/pos-terminals'
 export const BOG_POS = 'https://bankofgeorgia.ge/ka/business/gadakhdebi/terminal'
 
@@ -23,7 +23,7 @@ export const POS_ROWS: Row[] = [
     exGe: '15₾-დან 25₾-მდე', exEn: '15 to 25\u00a0GEL',
   },
   {
-    ge: 'საქართველოს ბანკის ტერმინალი სალარო აპარატით (აქცია)', en: 'Bank of Georgia terminal with a cash register (offer)', plastic: true,
+    ge: 'საქართველოს ბანკის ტერმინალი სალარო აპარატით (აქცია 31.12.2026-მდე)', en: 'Bank of Georgia terminal with a cash register (offer until 31 December 2026)', plastic: true,
     monthGe: 'პირველი 3 თვე უფასო, მერე 60₾ (ბრუნვა 2\u00a0000₾-მდე) ან 80₾ (7\u00a0500₾-მდე)', monthEn: 'first 3 months free, then 60\u00a0GEL (turnover up to 2,000) or 80\u00a0GEL (up to 7,500)', feeGe: '0% ქართული ბანკების ბარათზე', feeEn: '0% on Georgian bank cards',
     exGe: '60₾', exEn: '60\u00a0GEL',
   },
@@ -33,7 +33,7 @@ export const POS_ROWS: Row[] = [
   },
   {
     ge: 'QRebi ბარათი, საქართველოს ბანკი', en: 'QRebi card, Bank of Georgia', plastic: false, ours: true,
-    monthGe: '0₾', monthEn: '0\u00a0GEL', feeGe: '1₾', feeEn: '1\u00a0GEL', exGe: '100₾', exEn: '100\u00a0GEL',
+    monthGe: '0₾', monthEn: '0\u00a0GEL', feeGe: 'შენთვის 0₾, კლიენტს 1₾ ემატება', feeEn: '0\u00a0GEL for you, the customer pays 1\u00a0GEL', exGe: '0₾', exEn: '0\u00a0GEL',
   },
 ]
 
@@ -41,8 +41,8 @@ export const POS_FAQ: Faq[] = [
   {
     qGe: 'რა ღირს პოს ტერმინალი თვეში?',
     qEn: 'What does a POS terminal cost a month?',
-    aGe: 'თიბისის სტანდარტულ ტერმინალზე თვის მინიმალური საკომისიო 50₾-ია, სალარო ტერმინალზე 60₾. თუ გადახდებიდან იმდენი არ დაგროვდა, სხვაობას ბანკი შენი ანგარიშიდან ავსებს. საქართველოს ბანკის აქციით სალარო აპარატიანი ტერმინალის პირველი 3 თვე უფასოა, მერე თვეში 60₾ ღირს 2 000₾-მდე ბრუნვაზე და 80₾ 7 500₾-მდე ბრუნვაზე. აქციას ვადა აქვს, ამიტომ ტარიფი ბანკთან დააზუსტე.',
-    aEn: 'TBC\'s standard terminal has a 50 GEL monthly minimum, the one with a cash register 60 GEL. If your fees do not reach it, the bank takes the difference from your account. Under Bank of Georgia\'s current offer, its terminal with a cash register is free for the first 3 months, then costs 60 GEL a month on turnover up to 2,000 GEL and 80 GEL up to 7,500 GEL. The offer has an end date, so confirm the tariff with the bank.',
+    aGe: 'თიბისის სტანდარტულ ტერმინალზე თვის მინიმალური საკომისიო 50₾-ია, სალარო ტერმინალზე 60₾. თუ გადახდებიდან იმდენი არ დაგროვდა, სხვაობას ბანკი შენი ანგარიშიდან ავსებს. საქართველოს ბანკის აქციით, რომელიც 2026 წლის 31 დეკემბრამდე მოქმედებს, სალარო აპარატიანი ტერმინალის პირველი 3 თვე უფასოა, მერე თვეში 60₾ ღირს 2 000₾-მდე ბრუნვაზე და 80₾ 7 500₾-მდე ბრუნვაზე. ვადის შემდეგ ტარიფი ბანკთან დააზუსტე.',
+    aEn: 'TBC\'s standard terminal has a 50 GEL monthly minimum, the one with a cash register 60 GEL. If your fees do not reach it, the bank takes the difference from your account. Under Bank of Georgia\'s offer, which runs until 31 December 2026, its terminal with a cash register is free for the first 3 months, then costs 60 GEL a month on turnover up to 2,000 GEL and 80 GEL up to 7,500 GEL. After that date, confirm the tariff with the bank.',
   },
   {
     qGe: 'რა საკომისიო აქვს თიბისის ტერმინალს?',
@@ -53,8 +53,8 @@ export const POS_FAQ: Faq[] = [
   {
     qGe: 'საქართველოს ბანკს 0%-იანი ტერმინალი აქვს?',
     qEn: 'Does Bank of Georgia have a 0% terminal?',
-    aGe: 'დიახ, სალარო აპარატის ფუნქციით. ეს აქციაა ახალი ბიზნესებისთვის, რომელთა თვიური ბრუნვა 7 500₾-ს არ აღემატება, და ერთ ტერმინალზე ვრცელდება. ქართული ბანკების ბარათებზე საკომისიო 0%-ია. პირველი 3 თვე უფასოა, მერე თვიური გადასახადი 60₾ ან 80₾-ია. ბანკის საიტის მიხედვით აქცია 2026 წლის 31 დეკემბრამდე გრძელდება, ამიტომ პირობა ბანკთან დააზუსტე. უცხოურ ბარათებზე და American Express-ზე ბანკის სტანდარტული საკომისიო მოქმედებს.',
-    aEn: 'Yes, the one with a cash register function. It is an offer for new businesses with a turnover of up to 7,500 GEL a month, for one terminal. Georgian bank cards cost 0%. The first 3 months are free, then the monthly fee is 60 or 80 GEL. The bank\'s site says the offer runs until 31 December 2026, so confirm the terms with the bank. Foreign cards and American Express carry the bank\'s standard fee.',
+    aGe: 'აქციით, რომელიც ბანკის საიტის მიხედვით 2026 წლის 31 დეკემბრამდე გრძელდება. ვადის შემდეგ ბანკს ჰკითხე, გაგრძელდა თუ არა. აქცია სალარო აპარატიან ტერმინალზეა, ახალი ბიზნესებისთვის, რომელთა თვიური ბრუნვა 7 500₾-ს არ აღემატება, და ერთ ტერმინალზე ვრცელდება. ქართული ბანკების ბარათებზე საკომისიო 0%-ია. პირველი 3 თვე უფასოა, მერე თვიური გადასახადი 60₾ ან 80₾-ია. უცხოურ ბარათებზე და American Express-ზე ბანკის სტანდარტული საკომისიო მოქმედებს.',
+    aEn: 'Through an offer that, according to the bank\'s site, runs until 31 December 2026. After that date, ask the bank whether it was extended. It covers the terminal with a cash register, for new businesses with a turnover of up to 7,500 GEL a month, and one terminal each. Georgian bank cards cost 0%. The first 3 months are free, then the monthly fee is 60 or 80 GEL. Foreign cards and American Express carry the bank\'s standard fee.',
   },
   {
     qGe: 'ტელეფონი ტერმინალად გამომადგება?',
@@ -77,8 +77,8 @@ export const POS_FAQ: Faq[] = [
   {
     qGe: 'TBC-ის გადახდის ბარათი ავიღო თუ საქართველოს ბანკის?',
     qEn: 'Should I get the payment card for TBC or for Bank of Georgia?',
-    aGe: 'პატარა გადახდებზე TBC: საკომისიო 0₾-ია და შპს-ის ანგარიშზეც მუშაობს. თუ კლიენტი სხვა ბანკის, უცხოური ან Amex ბარათით იხდის, საკომისიო TBC ბანკთან დააზუსტე. საქართველოს ბანკის ბარათზე ყოველი გადახდა 1₾ ჯდება, ანუ 10₾-ზე 10%, 100₾-ზე კი 1%. ის მხოლოდ პირად ანგარიშზე მუშაობს.',
-    aEn: 'For small payments, TBC: the fee is 0 GEL and it also works with a company account. If a customer pays with another bank\'s card, a foreign card or Amex, check the fee with TBC. On the Bank of Georgia card every payment costs 1 GEL, which is 10% of 10 GEL but only 1% of 100 GEL. It works with personal accounts only.',
+    aGe: 'პატარა გადახდებზე TBC: საკომისიო 0₾-ია და შპს-ის ანგარიშზეც მუშაობს. თუ კლიენტი სხვა ბანკის, უცხოური ან Amex ბარათით იხდის, საკომისიო TBC ბანკთან დააზუსტე. საქართველოს ბანკის ბარათზე კლიენტს ყოველ გადახდაზე 1₾ ემატება: 10₾-ზე ეს 10%-ია, 100₾-ზე 1%. ის მხოლოდ პირად ანგარიშზე მუშაობს.',
+    aEn: 'For small payments, TBC: the fee is 0 GEL and it also works with a company account. If a customer pays with another bank\'s card, a foreign card or Amex, check the fee with TBC. On the Bank of Georgia card the customer pays 1 GEL extra each time, which is 10% of 10 GEL but only 1% of 100 GEL. It works with personal accounts only.',
   },
 ]
 

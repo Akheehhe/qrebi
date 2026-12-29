@@ -1,7 +1,7 @@
 import type { Faq } from './faq'
 import { at, type Lang } from './lang'
 import { page } from './pages'
-import { PRICES as P } from './prices'
+import { DELIVERY, PRICES as P } from './prices'
 import { PRODUCTS, type Product } from './products'
 
 export const SITE = 'https://qrebi.ge'
@@ -70,6 +70,12 @@ export function breadcrumbJsonLd(trail: { name: string; path: string }[], lang: 
   }
 }
 
+const ships = (value: number, addressRegion?: string) => ({
+  '@type': 'OfferShippingDetails',
+  shippingRate: { '@type': 'MonetaryAmount', value, currency: 'GEL' },
+  shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'GE', ...(addressRegion && { addressRegion }) },
+})
+
 /** One card, its photograph and its price. No ratings: there are none to show. */
 export function productJsonLd(p: Product, lang: Lang, description?: string) {
   const url = `${SITE}${at(lang, p.href)}`
@@ -83,6 +89,8 @@ export function productJsonLd(p: Product, lang: Lang, description?: string) {
     itemCondition: 'https://schema.org/NewCondition',
     url,
     seller: { '@id': `${SITE}/#org` },
+    // GE-TB is Tbilisi in ISO 3166-2
+    shippingDetails: [ships(DELIVERY.tbilisi, 'GE-TB'), ships(DELIVERY.regions)],
   })
   return {
     '@context': 'https://schema.org',

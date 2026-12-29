@@ -5,7 +5,7 @@ import { WhatsAppIcon } from './shared'
 import { Fork, GoogleG, Pay, Share, Spark, Star, Wifi } from './icons'
 import { T, useLang } from './T'
 import { wa } from '@/lib/contact'
-import { PRICES } from '@/lib/prices'
+import { DELIVERY, PRICES } from '@/lib/prices'
 import { QR_PATH, QR_SIZE } from '@/lib/qr'
 
 type Kind = 'review' | 'pay' | 'social' | 'menu' | 'all'
@@ -118,7 +118,7 @@ export default function CardBuilder() {
           </div>
           <p>
             <b key={total}><T ge={`${total}₾`} en={`${total}\u00a0GEL`} /></b>
-            <small><T ge="ერთჯერადად, მიტანა ცალკე ემატება" en="one-time, delivery is extra" /></small>
+            <small><T ge={`ერთხელ იხდი. მიტანა ${DELIVERY.tbilisi}₾-დან`} en={`You pay once. Delivery from ${DELIVERY.tbilisi} GEL`} /></small>
           </p>
         </div>
 

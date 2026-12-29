@@ -99,7 +99,8 @@ export function BankTable() {
         <tbody>
           <tr className="banks-fee">
             <th scope="row"><T ge="საკომისიო გადახდაზე" en="Fee per payment" /></th>
-            <td><T ge="0₾" en={'0\u00a0GEL'} /></td><td><T ge="1₾" en={'1\u00a0GEL'} /></td>
+            <td><T ge="0₾" en={'0\u00a0GEL'} /></td>
+            <td><T ge="1₾" en={'1\u00a0GEL'} /><small><T ge="კლიენტი იხდის" en="paid by the customer" /></small></td>
           </tr>
           <tr>
             <th scope="row"><T ge="პირადი ანგარიში" en="Personal account" /></th>

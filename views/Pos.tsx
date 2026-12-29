@@ -26,6 +26,10 @@ const WHEN = [
   },
 ]
 
+const checked = new Date(BANKS_CHECKED)
+const CHECKED_GE = BANKS_CHECKED.split('-').reverse().join('.')
+const CHECKED_EN = checked.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+
 export default function Pos({ lang }: { lang: Lang }) {
   const en = lang === 'en'
   const p = PRODUCTS.find((x) => x.key === 'pay')!
@@ -38,8 +42,8 @@ export default function Pos({ lang }: { lang: Lang }) {
         en: <>POS terminals: <mark>what they cost, and when a card is enough.</mark></>,
       }}
       lede={{
-        ge: 'თიბისის სტანდარტულ ტერმინალზე თითო გადახდიდან 1.5%-დან 2.5%-მდე იჭრება, თვეში მინიმუმ 50₾. საქართველოს ბანკის აქციით (2026 წლის 31 დეკემბრამდე) სალარო აპარატიანი ტერმინალის პირველი 3 თვე უფასოა, მერე თვეში 60₾ ან 80₾ ღირს. თუ კლიენტი ტელეფონით იხდის, შეიძლება ბარათიც გეყოს, რომელსაც ერთხელ ყიდულობ.',
-        en: 'TBC\'s standard terminal takes 1.5% to 2.5% of each payment, at least 50 GEL a month. Under Bank of Georgia\'s offer (until 31 December 2026) a terminal with a cash register is free for the first 3 months, then 60 or 80 GEL a month. If your customers pay by phone, a card you buy once may be enough.',
+        ge: 'თიბისის სტანდარტულ ტერმინალზე თითო გადახდიდან 1.5%-დან 2.5%-მდე იჭრება, თვეში მინიმუმ 50₾. საქართველოს ბანკში ფასი ბრუნვასა და აქციაზეა დამოკიდებული. თუ კლიენტი ტელეფონით იხდის, შეიძლება ბარათიც გეყოს, რომელსაც ერთხელ ყიდულობ.',
+        en: 'TBC\'s standard terminal takes 1.5% to 2.5% of each payment, at least 50 GEL a month. At Bank of Georgia the price depends on your turnover and the current offer. If your customers pay by phone, a card you buy once may be enough.',
       }}
       price={{ ge: priceGe(p), en: priceEn(p) }}
       priceNote={{ ge: 'გადახდის ბარათი შენი ლოგოთი. ერთხელ იხდი, თვიური გადასახადი არ არის', en: 'Payment card with your logo. You pay once, there is no monthly fee' }}
@@ -82,8 +86,8 @@ export default function Pos({ lang }: { lang: Lang }) {
             </table>
           </div>
           <p className="src">
-            <T ge={<>QRebi-ს ბარათი {P.payment}₾ ღირს, ერთხელ იხდი. თუ კლიენტი TBC-ის გადახდის ბარათზე სხვა ბანკის, უცხოური ან Amex ბარათით იხდის, საკომისიო TBC ბანკთან დააზუსტე. საქართველოს ბანკის აქცია ახალი ბიზნესებისთვისაა და, ბანკის საიტის მიხედვით, 2026 წლის 31 დეკემბრამდე გრძელდება. ბანკის ჩვეულებრივი ტერმინალის ტარიფი აქ არ წერია. ბანკების პირობები შევამოწმეთ <time dateTime={BANKS_CHECKED}>27.12.2026</time>, შეკვეთამდე ბანკთან გადაამოწმე: <a className="link" href={TBC_POS} target="_blank" rel="noopener">თიბისი</a>, <a className="link" href={BOG_POS} target="_blank" rel="noopener">საქართველოს ბანკი</a>.</>}
-              en={<>A QRebi card costs {P.payment} GEL once. If a customer pays through the TBC payment card with another bank&apos;s card, a foreign card or Amex, check the fee with TBC. Bank of Georgia&apos;s offer is for new businesses and, according to the bank&apos;s site, runs until 31 December 2026. The bank&apos;s ordinary terminal tariff is not listed here. We checked the banks&apos; terms on <time dateTime={BANKS_CHECKED}>27 December 2026</time>; confirm them with the bank before you order: <a className="link" href={TBC_POS} target="_blank" rel="noopener">TBC</a>, <a className="link" href={BOG_POS} target="_blank" rel="noopener">Bank of Georgia</a>.</>} />
+            <T ge={<>QRebi-ს ბარათი {P.payment}₾ ღირს, ერთხელ იხდი. თუ კლიენტი TBC-ის გადახდის ბარათზე სხვა ბანკის, უცხოური ან Amex ბარათით იხდის, საკომისიო TBC ბანკთან დააზუსტე. საქართველოს ბანკის აქცია ახალი ბიზნესებისთვისაა და, ბანკის საიტის მიხედვით, 2026 წლის 31 დეკემბრამდე გრძელდება. ამის შემდეგ ბანკს ჰკითხე, გაგრძელდა თუ არა. ბანკის ჩვეულებრივი ტერმინალის ტარიფი აქ არ წერია. ბანკების პირობები შევამოწმეთ <time dateTime={BANKS_CHECKED}>{CHECKED_GE}</time>, შეკვეთამდე ბანკთან გადაამოწმე: <a className="link" href={TBC_POS} target="_blank" rel="noopener">თიბისი</a>, <a className="link" href={BOG_POS} target="_blank" rel="noopener">საქართველოს ბანკი</a>.</>}
+              en={<>A QRebi card costs {P.payment} GEL once. If a customer pays through the TBC payment card with another bank&apos;s card, a foreign card or Amex, check the fee with TBC. Bank of Georgia&apos;s offer is for new businesses and, according to the bank&apos;s site, runs until 31 December 2026. After that, ask the bank whether it was extended. The bank&apos;s ordinary terminal tariff is not listed here. We checked the banks&apos; terms on <time dateTime={BANKS_CHECKED}>{CHECKED_EN}</time>; confirm them with the bank before you order: <a className="link" href={TBC_POS} target="_blank" rel="noopener">TBC</a>, <a className="link" href={BOG_POS} target="_blank" rel="noopener">Bank of Georgia</a>.</>} />
           </p>
           <div className="when">
             {WHEN.map((w) => (
