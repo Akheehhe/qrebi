@@ -1,7 +1,10 @@
 // Qrebi order-form lead handler.
 // Delivers each lead to Telegram + email. All secrets come from env vars — never hard-coded.
-// Required env vars (Vercel → Project → Settings → Environment Variables):
-//   TG_BOT_TOKEN   – Telegram bot token (from @BotFather)
+// In use on qrebi.ge (Vercel → Project → Settings → Environment Variables):
+//   LEAD_SECRET    – shared with the Qrebi bot, which writes the lead to Telegram.
+//                    The bot's own token stays on the bot's server.
+// Other channels, each switched on by its own vars:
+//   TG_BOT_TOKEN   – Telegram bot token (from @BotFather), to write to Telegram directly
 //   TG_CHAT_ID     – chat/user id that should receive the leads
 //   RESEND_API_KEY – Resend API key (resend.com) for email
 // Optional:
@@ -11,6 +14,9 @@
 // Both messages are plain text, so nothing is escaped. Line breaks are folded:
 // a field can not add lines of its own to the message.
 const esc = (s: unknown) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, 200)
+
+/** The Qrebi bot's endpoint for orders from this site. */
+const BOT_URL = 'https://menu.qrebi.ge/bot/lead'
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -54,9 +60,20 @@ export async function POST(request: Request) {
 
   const line = `🟣 ახალი მოთხოვნა: Qrebi.ge\n\n👤 ${esc(name) || '-'}\n🏢 ${esc(business) || '-'}\n📞 ${esc(phone)}\n🎯 ${esc(interest) || '-'}`
 
-  const { TG_BOT_TOKEN, TG_CHAT_ID, RESEND_API_KEY, LEAD_EMAIL_FROM } = process.env
+  const { LEAD_SECRET, TG_BOT_TOKEN, TG_CHAT_ID, RESEND_API_KEY, LEAD_EMAIL_FROM } = process.env
   const LEAD_EMAIL_TO = process.env.LEAD_EMAIL_TO || 'qrebinfc@gmail.com'
   const tasks: Promise<Response>[] = []
+
+  if (LEAD_SECRET) {
+    tasks.push(
+      fetch(BOT_URL, {
+        method: 'POST',
+        signal: AbortSignal.timeout(8000),
+        headers: { 'content-type': 'application/json', 'x-lead-secret': LEAD_SECRET },
+        body: JSON.stringify({ name: esc(name), business: esc(business), phone: esc(phone), interest: esc(interest) }),
+      }),
+    )
+  }
 
   if (TG_BOT_TOKEN && TG_CHAT_ID) {
     tasks.push(
